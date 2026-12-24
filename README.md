@@ -1,5 +1,7 @@
 # DramaStudio (合富剧创)
 
+[![tests](https://github.com/hefu-hk/dramastudio/actions/workflows/test.yml/badge.svg)](https://github.com/hefu-hk/dramastudio/actions/workflows/test.yml)
+
 **Open-source AI short-drama preproduction & production studio — and a production reference implementation of the HeFu AI Platform OAuth + shared-wallet ext billing integration.**
 
 - Live SaaS (global, English default): [drama.hefu.hk](https://drama.hefu.hk/home.html?utm_source=github&utm_medium=referral&utm_campaign=drama-opensource)
