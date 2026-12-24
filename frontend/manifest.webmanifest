@@ -1,0 +1,16 @@
+{
+  "name": "DramaStudio 合富剧创",
+  "short_name": "合富剧创",
+  "description": "合富宝 AI 平台官方创作客户端：AI 短剧一站式制作（剧本→分镜→画面→配音→成片）",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e1116",
+  "theme_color": "#f6a723",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

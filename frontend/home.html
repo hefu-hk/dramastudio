@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // 兜底转发：历史上指向应用外壳的 # 深链（如团队邀请 /#/login?invite=CODE）经根路径 301 带 hash 落地本页后，跳回应用外壳。
+    if (location.hash.indexOf("#/") === 0) location.replace("/?app=1" + location.hash);
+  </script>
+  <script type="application/json" id="home-text-data">
+{
+  "text": {
+    "en": {
+      "企业服务": "Enterprise",
+      "合富宝 AI 平台": "HeFu AI Platform",
+      "适用团队": "Who It's For",
+      "功能": "Features",
+      "流程": "Workflow",
+      "计费": "Pricing",
+      "常见问题": "FAQ",
+      "开始创作": "Start Creating",
+      "进入工作台": "Open Workbench",
+      "合富剧创": "",
+      "🎬 短剧前期制作 · 可编辑分镜 · 团队审阅 · 多语言本地化": "🎬 Short-drama preproduction · Editable storyboards · Team review · Multilingual localization",
+      "短剧前期制作，团队先审阅，": "Short-drama preproduction your team can review,",
+      "编辑每个分镜，再生成媒体": "Edit every storyboard before media generation",
+      "面向短剧工作室、出海内容团队与代理机构：从创意或已有剧本创建可编辑分镜，组织成员逐镜评论确认后，再按需生成画面、视频与配音；支持中英日韩语言版本，减少无效重试。": "Built for short-drama studios, global content teams and agencies. Turn an idea or existing script into an editable storyboard, gather shot-by-shot team feedback, then generate only the visuals, video and voiceovers you need. Create Chinese, English, Japanese and Korean versions without losing editing control.",
+      "使用 HeFu 账号，从剧本开始 →": "Start with Your Script and HeFu Account →",
+      "查看真实输出示例": "See a Real Output Example",
+      "了解六步流程": "Explore the Six-Step Workflow",
+      "授权登录与查看引导不扣费 · AI 生成需主动提交并按主站实际用量计费 · 先从可审阅文本成果开始": "Authorization and the guided setup are free · Submit AI generation explicitly and pay only for actual main-site usage · Start with a reviewable text outcome",
+      "为持续交付的短剧团队而设计": "Designed for teams delivering short dramas at scale",
+      "短剧工作室": "Short-Drama Studios",
+      "把多集剧本、角色设定与分镜集中在同一项目，先审阅再生成，保留逐镜修改空间。": "Keep episodic scripts, character settings and storyboards in one project. Review before generating and retain shot-level editing control.",
+      "出海内容团队": "Global Content Teams",
+      "用中英日韩剧本与文案支持多市场版本，结合角色参考、固定音色和三种比例组织制作。": "Create market-specific versions with Chinese, English, Japanese and Korean scripts and copy, using character references, fixed voices and three aspect ratios.",
+      "代理机构": "Agencies",
+      "围绕具体镜头收集团队意见，交付可继续编辑的首版、字幕成片和素材包，便于进入后续制作。": "Collect team feedback on individual shots and deliver an editable first draft, subtitled video and asset package ready for further production.",
+      "从前期审阅到首版交付，关键环节都可修改": "Editable at every key step, from early review to first-draft delivery",
+      "四语剧本与文案": "Scripts & Copy in Four Languages",
+      "剧本与文案支持中/英/日/韩生成；大纲分集与版本管理保留修改记录，可按市场分别生成与编辑，再由团队审校。": "Generate scripts and copy in Chinese, English, Japanese or Korean. Episodic outlines and version history support market-specific editing and human team review.",
+      "可编辑分镜与单镜重生成": "Editable Storyboards & Single-Shot Regeneration",
+      "调整景别、运镜、画面描述、台词与提示词；只重做需要修改的镜头，不必整集重来。": "Adjust shot size, camera movement, visual descriptions, dialogue and prompts. Regenerate only the shots that need changes, not the whole episode.",
+      "角色参考与固定音色": "Character References & Fixed Voices",
+      "角色设定卡、参考图与固定音色为生成提供统一依据；跨镜效果仍需逐镜检查。": "Character profiles, reference images and fixed voice settings guide generation; review cross-shot results individually.",
+      "组织内逐镜评论": "Shot-by-Shot Organization Review",
+      "组织成员在具体镜头下发表评论、确认修改意见；评论需登录，仅限组织成员，适合内部审阅。": "Organization members comment on individual shots and align on revisions. Signed-in organization access only, designed for internal review.",
+      "配音与时间线": "Voiceovers & Timeline",
+      "按角色生成配音、添加背景音乐；在时间线重排、裁剪、停用镜头并设置片头片尾。": "Generate character voiceovers and add BGM. Reorder, trim or disable shots and set opening and closing cards on the timeline.",
+      "三比例字幕与素材导出": "Three Aspect Ratios, Subtitles & Asset Export",
+      "导出 9:16 / 16:9 / 1:1 字幕成片，或打包图片、视频、音频等整集素材，保留后续制作空间。": "Export subtitled video in 9:16, 16:9 or 1:1, or package episode images, video and audio for further production.",
+      "先确认分镜，再生成所需镜头": "Approve the storyboard before generating the shots you need",
+      "完整保留剧本、分镜、画面、视频、配音与导出能力；把团队确认放在媒体生成前，减少无效重试。": "Keep the full script, storyboard, visual, video, voiceover and export workflow. Confirm with your team before media generation to reduce wasted retries.",
+      "剧本与素材": "Scripts & Assets",
+      "可编辑分镜": "Editable Storyboard",
+      "团队逐镜审阅": "Team Shot Review",
+      "画面与视频": "Visuals & Video",
+      "字幕与素材导出": "Subtitles & Asset Export",
+      "账号授权登录，使用合富宝共享钱包": "OAuth sign-in with your shared HeFu wallet",
+      "合富剧创是合富宝 AI 平台的官方创作客户端：无需单独充值，授权登录后按所选档位与实际模型用量，从合富宝共享钱包扣费；价格与官网一致，调用记录在控制台可查。": "DramaStudio is an official HeFu client. No separate top-up is needed: authorize once and pay for actual model usage at your selected tier from your shared HeFu wallet, with listed prices and auditable call history.",
+      "基础档": "Basic",
+      "标准档": "Standard",
+      "旗舰档": "Premium",
+      "轻量模型 · 高频低成本": "Efficient models for everyday creation",
+      "主力模型 · 能力均衡（默认）": "Balanced quality and cost (default)",
+      "顶级模型 · 关键场景": "Top-tier models for critical scenes",
+      "已有剧本：创建可审阅分镜 →": "Have a Script? Create a Reviewable Storyboard →",
+      "只有创意：先起草剧本 →": "Only Have an Idea? Draft the Script First →",
+      "余额与账单统一在": "Balance and billing are managed on",
+      "控制台管理 · 本平台不单独收费": "console; DramaStudio does not charge separately",
+      "合富剧创适合哪些团队？": "Which teams is DramaStudio for?",
+      "面向持续交付多集、多语言、多版本内容的短剧工作室、出海内容团队与代理机构。它用于短剧创作、组织内逐镜审阅和可编辑首版交付；生成结果仍需人工复核，不承诺直接达到发布或投流品质。": "For short-drama studios, global content teams and agencies delivering multiple episodes, languages and versions. DramaStudio supports creation, internal shot review and editable first-draft delivery. Human review is still required; output is not promised to be ready for publication or ad placement.",
+      "团队如何逐镜审阅？": "How do teams review individual shots?",
+      "组织成员可在具体镜头下发表评论，结合可编辑分镜、单镜重生成与时间线集中确认修改意见。评论需登录且仅限组织成员，用于团队内部审阅。": "Organization members comment on individual shots and align on revisions using editable storyboards, single-shot regeneration and the timeline. Comments require sign-in and are restricted to organization members for internal review.",
+      "可编辑分镜怎样帮助短剧前期制作？": "How does an editable storyboard help short-drama preproduction?",
+      "你可以粘贴已有剧本或先起草剧本，再把文本拆成包含景别、运镜、画面描述、台词与时长的分镜。每项都能修改，团队或客户可先审阅文本和后续画面，确认后再主动提交所需媒体生成。": "Paste an existing script or draft one first, then break it into shots with shot size, camera movement, visual description, dialogue and duration. Every field remains editable. Your team or client can review the text and subsequent visuals before you explicitly submit the media generation you need.",
+      "需要注册新账号吗？": "Do I need another account?",
+      "不需要。使用合富宝 AI 平台账号授权登录即可；还没有账号会在授权页引导注册。本平台不单独建账号。": "No. Authorize with your HeFu account, or follow the registration link. DramaStudio does not create a separate account.",
+      "生成费用怎么计算？": "How does billing work?",
+      "按你在客户端选择的档位（基础/标准/旗舰）调用模型，费用从合富宝余额按官网同价扣除；图像按张、对话按文本用量，调用明细在": "Charges follow your selected tier and actual model usage from your shared wallet. Images, text, video and speech use the listed unit prices; call details are available in",
+      "控制台「调用记录」可查。使用指南中的动态演示只展示界面流程，不生成内容也不产生费用。": "under Call Logs. Interactive guide demos generate no content and incur no charges.",
+      "支持哪些语言？": "Which languages are supported?",
+      "工作台界面与营销页均支持中文/English/日本語/한국어。剧本与文案支持中/英/日/韩生成，可按市场分别编辑并人工审校；配音支持中英文自动识别与情感。": "Both the workbench and this marketing page support Chinese, English, Japanese and Korean. Scripts and copy can be generated in all four languages, edited by market and reviewed by your team. Chinese and English voiceovers support automatic language detection and emotion.",
+      "首版和素材可以下载并继续修改吗？": "Can I download and keep editing the first draft and assets?",
+      "可下载图片、视频、音频、字幕成片与整集素材压缩包；分镜、提示词与时间线可继续编辑，便于交付后修改。权利归属与使用范围依适用法律、素材授权及上游模型规则确定，发布或商用前应人工复核。": "Download images, video, audio, subtitled exports and episode asset ZIPs. Storyboards, prompts and the timeline remain editable after delivery. Usage rights depend on applicable law, asset licenses and model terms; review before publication or commercial use.",
+      "可以用自己的图片和视频吗？": "Can I use my own images and videos?",
+      "可以。镜头支持上传本地图片/视频直接作为画面（外部 AI 图、实拍素材均可接入），角色参考图与背景音乐也支持上传。": "Yes. Upload your own footage, AI-generated images, character references and background music.",
+      "支持私有化部署吗？": "Is private deployment available?",
+      "支持。团队/企业可选择 Docker 私有化部署（数据完全本地），联系合富宝平台咨询。": "Yes. Docker-based private deployment is available for teams and enterprises; contact HeFu for details.",
+      "合富剧创官网": "DramaStudio",
+      "· 合富宝 AI 平台官方创作客户端": "· Official creation client of HeFu AI Platform",
+      "合富宝主站": "HeFu Platform",
+      "模型定价": "Model Pricing",
+      "接口文档": "API Docs",
+      "创作服务规则": "Creative Service Rules",
+      "隐私政策": "Privacy Policy",
+      "© 2026 合富剧创 · 由合富宝 AI 平台驱动": "© 2026 DramaStudio · Powered by HeFu AI Platform",
+      "示例": "Examples",
+      "观看输出示例": "Watch an Output Example",
+      "先了解实际输出，再决定是否开始": "See an actual output before you start",
+      "示例展示短剧画面、镜头与配音的组织形式；生成结果仍需人工审阅，不承诺演示素材已达到广告投放品质。": "This example shows how visuals, shots and voiceovers are organized. Results still require human review; demo material is not promised as ad-ready output.",
+      "真实输出示例 · 仅供体验参考": "Real output example · For evaluation only",
+      "城市镜头与动态画面示例": "City shots and motion example",
+      "在实际工作台中，你可以先得到带画面与配音的动态分镜，逐镜确认后再生成正式视频，最后导出字幕成片或整集素材。": "In the workbench, start with an animatic containing visuals and voiceovers, approve each shot before final-video generation, then export a captioned cut or episode assets.",
+      "这个示例怎样完成": "How this example was made",
+      "生产视频示例使用 AI 生成镜头素材，经人工筛选、排序与剪辑整理，并在导出前人工复核；内置回退素材仅用于界面演示。示例用于了解工作流程，不代表每次生成结果或广告投放品质。": "The production video example uses AI-generated shot assets, manually selected, ordered and edited, with human review before export. Built-in fallback media demonstrates the interface only. Examples explain the workflow; they do not represent every result or promise ad-ready quality.",
+      "从已有剧本开始": "Start with an Existing Script",
+      "查看六步使用指南 →": "View the six-step guide →",
+      "动态分镜与批准门禁": "Animatics & Approval Gates",
+      "先合成带画面与配音的可播放草稿；通过会绑定当前画面，内容变更后重新审阅，避免未确认镜头直接进入正式制作。": "Compose a playable draft with visuals and voiceover. Approval is tied to the current visual and resets when content changes, keeping unconfirmed shots out of staged production.",
+      "客户免登录审阅": "Client Review Without Sign-In",
+      "项目管理者可创建限时、可撤销的审阅链接；客户查看画面与配音后，提交通过或具体修改意见。": "Project managers create expiring, revocable review links. Clients view visuals and voiceovers, then approve or request specific changes without an account.",
+      "语言版本与资产复用": "Language Versions & Asset Reuse",
+      "从源剧集创建中英日韩关联版本，本地化剧本与台词；画面、视频、参考与音效复用，配音在审校后按需生成。": "Create linked Chinese, English, Japanese and Korean versions. Localize scripts and dialogue while reusing visuals, videos, references and SFX; generate voiceovers after review.",
+      "1. 输入创意或已有剧本": "1. Enter an idea or existing script",
+      "登录后可直接输入创意并自动建项目；有剧本时也可新建剧集，在剧本页粘贴和保存。": "After sign-in, enter an idea and create a project automatically, or add an episode and paste your existing script.",
+      "2. 默认生成动态分镜": "2. Create an animatic by default",
+      "选择题材、语言与画幅后，生成剧本、主体、分镜画面和配音。此阶段不包含正式镜头视频。": "Choose genre, language and aspect ratio to generate the script, subjects, board images and voiceovers. Final shot videos are not included.",
+      "3. 团队与客户逐镜审阅": "3. Review shots with your team and client",
+      "在分镜页切换视觉卡片或专业表格；内部成员直接审阅，也可把限时链接发给客户。": "Switch between visual cards and the pro table. Team members review directly, or send a time-limited link to the client.",
+      "4. 批准后再生成正式视频": "4. Generate final videos after approval",
+      "正式确认页展示待制作镜头数与总秒数，已有画面和配音继续复用，费用按主站实际用量计算。": "The confirmation shows pending shots and total seconds. Existing visuals and voiceovers are reused, with main-site charges based on actual usage.",
+      "5. 需要时创建语言版本": "5. Create language versions when needed",
+      "在工作台点“语言版本”，本地化剧本与台词；已有媒体复用，目标语言配音单独审校生成。": "Select Language Versions in the workbench to localize scripts and dialogue. Existing media is reused; target-language voiceovers are reviewed and generated separately.",
+      "6. 人工复核并交付": "6. Review and deliver",
+      "在时间线调整镜头，在导出页设置字幕、背景音乐、AI 标识与响度，下载 MP4 或素材包进入后续流程。": "Adjust shots on the timeline, configure subtitles, BGM, AI labeling and loudness, then download an MP4 or asset package for the next step.",
+      "客户没有合富宝账号，也能审阅吗？": "Can clients review without a HeFu account?",
+      "可以。项目所有者或组织管理员创建限时审阅链接后，客户无需登录即可查看启用镜头的画面、配音与评论，并提交通过或修改意见。链接可撤销，过期或创建者失去权限后不可继续使用。": "Yes. Owners and organization admins create expiring links. Clients review enabled shots, voiceovers and comments without signing in, then approve or request changes. Links can be revoked and stop working after expiry or loss of creator access.",
+      "动态分镜会直接产生正式视频费用吗？": "Does an animatic incur final-video charges?",
+      "不会。动态分镜只调用剧本、图像与配音模型，并在本地合成可播放草稿；正式视频需要审阅通过后再次确认。完整制作模式则会明确提示连续执行全部步骤。": "No. An animatic uses script, image and voice models, then composes locally. Final videos require approval and another confirmation. Full-production mode clearly warns that every step runs continuously.",
+      "想为自己的产品接入多模态生成能力？": "Can I add multimodal generation to my own product?",
+      "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站": "DramaStudio itself is built on HeFu app integration: one HeFu account authorization, metered billing from a shared wallet, and unified auth and billing across text, image, video and speech. Images and video are submitted as jobs and fetched by bounded polling, with no callback required. Developers can explore the",
+      "了解客户端接入流程，在": "page for the client onboarding flow and the",
+      "查看文本、图片、视频、语音接口细节。": "for text, image, video and speech endpoints.",
+      "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站应用接入了解客户端接入流程，在接口文档查看文本、图片、视频、语音接口细节。": "DramaStudio itself is built on HeFu app integration: one HeFu account authorization, metered billing from a shared wallet, and unified auth and billing across text, image, video and speech. Images and video are submitted as jobs and fetched by bounded polling, with no callback required. See App Integration on the main site for the client onboarding flow and the API Docs for text, image, video and speech endpoints.",
+      "模型广场": "Models",
+      "应用接入": "App Integration"
+    },
+    "ja": {
+      "企业服务": "法人向け",
+      "合富宝 AI 平台": "HeFu AI プラットフォーム",
+      "适用团队": "対象チーム",
+      "功能": "機能",
+      "流程": "制作フロー",
+      "计费": "料金",
+      "常见问题": "よくある質問",
+      "开始创作": "創作を始める",
+      "进入工作台": "ワークベンチを開く",
+      "合富剧创": "",
+      "🎬 短剧前期制作 · 可编辑分镜 · 团队审阅 · 多语言本地化": "🎬 ショートドラマのプリプロダクション · 編集可能な絵コンテ · チームレビュー · 多言語化",
+      "短剧前期制作，团队先审阅，": "チームで確認できるショートドラマの事前制作、",
+      "编辑每个分镜，再生成媒体": "各ショットを編集してからメディアを生成",
+      "面向短剧工作室、出海内容团队与代理机构：从创意或已有剧本创建可编辑分镜，组织成员逐镜评论确认后，再按需生成画面、视频与配音；支持中英日韩语言版本，减少无效重试。": "ショートドラマのスタジオ、グローバルチーム、制作代理店向け。アイデアや既存脚本を編集可能な絵コンテに変換し、ショットごとに確認してから必要な画像・動画・配音だけを生成。中国語・英語・日本語・韓国語のバージョンを作成できます。",
+      "使用 HeFu 账号，从剧本开始 →": "HeFu アカウントで既存脚本から開始 →",
+      "查看真实输出示例": "実際の出力例を見る",
+      "了解六步流程": "6ステップの制作フローを見る",
+      "授权登录与查看引导不扣费 · AI 生成需主动提交并按主站实际用量计费 · 先从可审阅文本成果开始": "認証とガイドの閲覧は無料 · AI 生成は明示的に送信し、主站の実使用量に応じて課金 · まずレビュー可能なテキスト成果を作成",
+      "为持续交付的短剧团队而设计": "継続的にショートドラマを制作するチームのために",
+      "短剧工作室": "ショートドラマスタジオ",
+      "把多集剧本、角色设定与分镜集中在同一项目，先审阅再生成，保留逐镜修改空间。": "複数話の脚本、キャラクター設定、絵コンテを1つのプロジェクトに集約。生成前にレビューし、ショット単位の編集性を保ちます。",
+      "出海内容团队": "グローバルコンテンツチーム",
+      "用中英日韩剧本与文案支持多市场版本，结合角色参考、固定音色和三种比例组织制作。": "中国語・英語・日本語・韓国語の脚本と文案で市場別バージョンを作成。キャラクター参照、固定ボイス、3種類のアスペクト比を活用できます。",
+      "代理机构": "制作代理店",
+      "围绕具体镜头收集团队意见，交付可继续编辑的首版、字幕成片和素材包，便于进入后续制作。": "ショットごとにチームの意見を集め、編集可能な初稿、字幕付き動画、素材パッケージとして後続工程へ引き継げます。",
+      "从前期审阅到首版交付，关键环节都可修改": "事前レビューから初稿納品まで、重要な工程をすべて編集可能",
+      "四语剧本与文案": "4言語の脚本と文案",
+      "剧本与文案支持中/英/日/韩生成；大纲分集与版本管理保留修改记录，可按市场分别生成与编辑，再由团队审校。": "脚本と文案を中国語・英語・日本語・韓国語で生成。エピソード構成とバージョン履歴を保持し、市場ごとの編集とチームによる校正が可能です。",
+      "可编辑分镜与单镜重生成": "編集可能な絵コンテとショット単位の再生成",
+      "调整景别、运镜、画面描述、台词与提示词；只重做需要修改的镜头，不必整集重来。": "ショットサイズ、カメラワーク、画面説明、セリフ、プロンプトを調整。必要なショットだけを再生成でき、エピソード全体をやり直す必要はありません。",
+      "角色参考与固定音色": "キャラクター参照と固定ボイス",
+      "角色设定卡、参考图与固定音色为生成提供统一依据；跨镜效果仍需逐镜检查。": "キャラクターカード、参照画像、固定ボイスを生成の共通基準にします。ショット間の結果は個別に確認してください。",
+      "组织内逐镜评论": "組織内のショット単位コメント",
+      "组织成员在具体镜头下发表评论、确认修改意见；评论需登录，仅限组织成员，适合内部审阅。": "組織メンバーが各ショットにコメントして修正方針を統一。コメントにはログインと組織メンバー権限が必要で、内部レビューに適しています。",
+      "配音与时间线": "ナレーションとタイムライン",
+      "按角色生成配音、添加背景音乐；在时间线重排、裁剪、停用镜头并设置片头片尾。": "キャラクター別のナレーションと BGM を追加。タイムラインで並べ替え、トリミング、ショットの無効化、オープニング・エンディングカードを設定できます。",
+      "三比例字幕与素材导出": "3種類の比率、字幕、素材エクスポート",
+      "导出 9:16 / 16:9 / 1:1 字幕成片，或打包图片、视频、音频等整集素材，保留后续制作空间。": "9:16・16:9・1:1 の字幕付き動画、またはエピソードの画像・動画・音声をまとめてエクスポートし、後続編集に活用できます。",
+      "先确认分镜，再生成所需镜头": "絵コンテを確認してから必要なショットを生成",
+      "完整保留剧本、分镜、画面、视频、配音与导出能力；把团队确认放在媒体生成前，减少无效重试。": "脚本、絵コンテ、画像、動画、ナレーション、エクスポートの全工程を保持。メディア生成前にチームで確認し、無駄な再試行を減らします。",
+      "剧本与素材": "脚本と素材",
+      "可编辑分镜": "編集可能な絵コンテ",
+      "团队逐镜审阅": "チームのショットレビュー",
+      "画面与视频": "画像と動画",
+      "字幕与素材导出": "字幕と素材のエクスポート",
+      "账号授权登录，使用合富宝共享钱包": "OAuth ログインと共有 HeFu ウォレット",
+      "合富剧创是合富宝 AI 平台的官方创作客户端：无需单独充值，授权登录后按所选档位与实际模型用量，从合富宝共享钱包扣费；价格与官网一致，调用记录在控制台可查。": "DramaStudio は HeFu AI プラットフォームの公式創作クライアントです。個別のチャージは不要で、認証後は選択したプランと実際のモデル使用量に応じて共有ウォレットから課金。料金は公式サイトと同じで、呼び出し履歴もコンソールで確認できます。",
+      "基础档": "ベーシック",
+      "标准档": "スタンダード",
+      "旗舰档": "プレミアム",
+      "轻量模型 · 高频低成本": "軽量モデル · 日常制作を低コストで",
+      "主力模型 · 能力均衡（默认）": "品質とコストのバランス（デフォルト）",
+      "顶级模型 · 关键场景": "高性能モデル · 重要なシーンに",
+      "已有剧本：创建可审阅分镜 →": "既存脚本：レビュー可能な絵コンテを作成 →",
+      "只有创意：先起草剧本 →": "アイデアだけ：まず脚本を起草 →",
+      "余额与账单统一在": "残高と請求は",
+      "控制台管理 · 本平台不单独收费": "のコンソールで一元管理 · DramaStudio での個別課金はありません",
+      "合富剧创适合哪些团队？": "DramaStudio はどのようなチーム向けですか？",
+      "面向持续交付多集、多语言、多版本内容的短剧工作室、出海内容团队与代理机构。它用于短剧创作、组织内逐镜审阅和可编辑首版交付；生成结果仍需人工复核，不承诺直接达到发布或投流品质。": "複数話・多言語・複数バージョンを継続的に制作するスタジオ、グローバルチーム、代理店向けです。プリプロダクション、組織内のショットレビュー、編集可能な初稿納品を支援します。生成物の人的確認は必要で、公開や広告配信にそのまま使える品質を保証するものではありません。",
+      "团队如何逐镜审阅？": "チームでショットをレビューするには？",
+      "组织成员可在具体镜头下发表评论，结合可编辑分镜、单镜重生成与时间线集中确认修改意见。评论需登录且仅限组织成员，用于团队内部审阅。": "組織メンバーが各ショットにコメントし、編集可能な絵コンテ、ショット単位の再生成、タイムラインで修正方針を確認できます。コメントはログイン済みの組織メンバー限定で、内部レビューに使用します。",
+      "可编辑分镜怎样帮助短剧前期制作？": "編集可能な絵コンテは事前制作にどう役立ちますか？",
+      "你可以粘贴已有剧本或先起草剧本，再把文本拆成包含景别、运镜、画面描述、台词与时长的分镜。每项都能修改，团队或客户可先审阅文本和后续画面，确认后再主动提交所需媒体生成。": "既存脚本を貼り付けるか、まず脚本を作成し、ショットサイズ・カメラワーク・画面説明・セリフ・尺を持つショットに分割します。各項目を編集でき、チームやクライアントがテキストと後続の画像を確認してから、必要なメディア生成を明示的に送信できます。",
+      "需要注册新账号吗？": "新しいアカウントが必要ですか？",
+      "不需要。使用合富宝 AI 平台账号授权登录即可；还没有账号会在授权页引导注册。本平台不单独建账号。": "不要です。HeFu AI プラットフォームのアカウントで認証できます。未登録の場合は認証ページで登録を案内します。DramaStudio 独自のアカウントは作成されません。",
+      "生成费用怎么计算？": "生成料金の計算方法は？",
+      "按你在客户端选择的档位（基础/标准/旗舰）调用模型，费用从合富宝余额按官网同价扣除；图像按张、对话按文本用量，调用明细在": "選択したプランと実際のモデル使用量に応じて共有残高から公式サイトと同じ料金で差し引かれます。画像・テキスト・動画・音声は表示単価を使用し、呼び出し明細は",
+      "控制台「调用记录」可查。使用指南中的动态演示只展示界面流程，不生成内容也不产生费用。": "のコンソール「呼び出し履歴」で確認できます。ガイドの動的デモは画面操作のみを示し、コンテンツ生成や課金は行いません。",
+      "支持哪些语言？": "対応言語は？",
+      "工作台界面与营销页均支持中文/English/日本語/한국어。剧本与文案支持中/英/日/韩生成，可按市场分别编辑并人工审校；配音支持中英文自动识别与情感。": "ワークベンチとこの紹介ページは中国語・英語・日本語・韓国語に対応しています。脚本と文案も4言語で生成でき、市場ごとに編集・校正できます。中国語と英語のナレーションは言語の自動認識と感情表現に対応しています。",
+      "首版和素材可以下载并继续修改吗？": "初稿と素材をダウンロードして編集できますか？",
+      "可下载图片、视频、音频、字幕成片与整集素材压缩包；分镜、提示词与时间线可继续编辑，便于交付后修改。权利归属与使用范围依适用法律、素材授权及上游模型规则确定，发布或商用前应人工复核。": "画像、動画、音声、字幕付き動画、エピソード素材の ZIP をダウンロードできます。絵コンテ、プロンプト、タイムラインも引き続き編集可能です。権利と利用範囲は法律、素材ライセンス、モデル規約に従い、公開・商用前に確認してください。",
+      "可以用自己的图片和视频吗？": "自分の画像や動画を使えますか？",
+      "可以。镜头支持上传本地图片/视频直接作为画面（外部 AI 图、实拍素材均可接入），角色参考图与背景音乐也支持上传。": "はい。自身の映像、AI 生成画像、キャラクター参照画像、BGM をアップロードして使用できます。",
+      "支持私有化部署吗？": "プライベート環境に導入できますか？",
+      "支持。团队/企业可选择 Docker 私有化部署（数据完全本地），联系合富宝平台咨询。": "はい。チーム・企業向けにデータをローカル管理できる Docker プライベート導入を提供しています。詳細は HeFu までお問い合わせください。",
+      "合富剧创官网": "DramaStudio",
+      "· 合富宝 AI 平台官方创作客户端": "· HeFu AI プラットフォーム公式創作クライアント",
+      "合富宝主站": "HeFu プラットフォーム",
+      "模型定价": "モデル料金",
+      "接口文档": "API ドキュメント",
+      "创作服务规则": "創作サービス規約",
+      "隐私政策": "プライバシーポリシー",
+      "© 2026 合富剧创 · 由合富宝 AI 平台驱动": "© 2026 DramaStudio · Powered by HeFu AI Platform",
+      "示例": "出力例",
+      "观看输出示例": "出力例を見る",
+      "先了解实际输出，再决定是否开始": "実際の出力を確認してから開始",
+      "示例展示短剧画面、镜头与配音的组织形式；生成结果仍需人工审阅，不承诺演示素材已达到广告投放品质。": "映像・ショット・配音の構成例を紹介します。生成結果には人的確認が必要で、デモ素材をそのまま広告配信できる品質とは約束しません。",
+      "真实输出示例 · 仅供体验参考": "実際の出力例 · 評価用",
+      "城市镜头与动态画面示例": "都市のショットと動画サンプル",
+      "在实际工作台中，你可以先得到带画面与配音的动态分镜，逐镜确认后再生成正式视频，最后导出字幕成片或整集素材。": "ワークベンチでは画像と配音付きのアニマティックを作成し、ショット承認後に本番動画を生成して、字幕付き動画や素材を書き出せます。",
+      "这个示例怎样完成": "この出力例の制作工程",
+      "生产视频示例使用 AI 生成镜头素材，经人工筛选、排序与剪辑整理，并在导出前人工复核；内置回退素材仅用于界面演示。示例用于了解工作流程，不代表每次生成结果或广告投放品质。": "本番環境の動画例は AI が生成したショット素材を人が選別・並べ替え・編集し、書き出し前に確認しています。内蔵フォールバック素材は画面デモ専用です。制作フローを示す例であり、毎回の結果や広告配信可能な品質を保証しません。",
+      "从已有剧本开始": "既存脚本から開始",
+      "查看六步使用指南 →": "6ステップガイドを見る →",
+      "动态分镜与批准门禁": "アニマティックと承認ゲート",
+      "先合成带画面与配音的可播放草稿；通过会绑定当前画面，内容变更后重新审阅，避免未确认镜头直接进入正式制作。": "画像・配音付きの再生可能な初稿を作成。承認は現在の画面に紐付き、変更後は再レビューが必要なため、未確認ショットの制作を防げます。",
+      "客户免登录审阅": "ログイン不要のクライアントレビュー",
+      "项目管理者可创建限时、可撤销的审阅链接；客户查看画面与配音后，提交通过或具体修改意见。": "管理者が期限付き・取消可能なリンクを作成。クライアントは画像と配音を確認し、承認や具体的な修正依頼を送信できます。",
+      "语言版本与资产复用": "言語版と素材の再利用",
+      "从源剧集创建中英日韩关联版本，本地化剧本与台词；画面、视频、参考与音效复用，配音在审校后按需生成。": "中国語・英語・日本語・韓国語の関連版を作成。脚本とセリフをローカライズし、画像・動画・参照・効果音を再利用して配音を校正後に生成します。",
+      "1. 输入创意或已有剧本": "1. アイデアまたは既存脚本を入力",
+      "登录后可直接输入创意并自动建项目；有剧本时也可新建剧集，在剧本页粘贴和保存。": "ログイン後にアイデアから自動でプロジェクトを作成するか、エピソードを追加して既存脚本を貼り付けます。",
+      "2. 默认生成动态分镜": "2. デフォルトでアニマティックを生成",
+      "选择题材、语言与画幅后，生成剧本、主体、分镜画面和配音。此阶段不包含正式镜头视频。": "ジャンル・言語・画面比率を選び、脚本・主体・絵コンテ画像・配音を生成します。本番ショット動画は含みません。",
+      "3. 团队与客户逐镜审阅": "3. チームとクライアントがショットをレビュー",
+      "在分镜页切换视觉卡片或专业表格；内部成员直接审阅，也可把限时链接发给客户。": "ビジュアルカードとプロ用テーブルを切り替え、チーム内で直接レビューするか、期限付きリンクをクライアントに共有します。",
+      "4. 批准后再生成正式视频": "4. 承認後に本番動画を生成",
+      "正式确认页展示待制作镜头数与总秒数，已有画面和配音继续复用，费用按主站实际用量计算。": "確認画面に制作待ちショット数と合計秒数を表示。既存の画像・配音を再利用し、主站の実使用量で課金されます。",
+      "5. 需要时创建语言版本": "5. 必要に応じて言語版を作成",
+      "在工作台点“语言版本”，本地化剧本与台词；已有媒体复用，目标语言配音单独审校生成。": "ワークベンチの「言語バージョン」で脚本とセリフをローカライズ。既存メディアを再利用し、対象言語の配音を個別に校正・生成します。",
+      "6. 人工复核并交付": "6. 人的確認と納品",
+      "在时间线调整镜头，在导出页设置字幕、背景音乐、AI 标识与响度，下载 MP4 或素材包进入后续流程。": "タイムラインでショットを調整し、字幕・BGM・AI 标识・音量を設定して、MP4 または素材パッケージをダウンロードします。",
+      "客户没有合富宝账号，也能审阅吗？": "HeFu アカウントなしでレビューできますか？",
+      "可以。项目所有者或组织管理员创建限时审阅链接后，客户无需登录即可查看启用镜头的画面、配音与评论，并提交通过或修改意见。链接可撤销，过期或创建者失去权限后不可继续使用。": "はい。所有者または組織管理者が期限付きリンクを作成すれば、ログインなしで有効なショット・配音・コメントを確認し、承認や修正依頼を送信できます。取消・期限切れ・作成者の権限喪失後は利用できません。",
+      "动态分镜会直接产生正式视频费用吗？": "アニマティックに本番動画の費用は発生しますか？",
+      "不会。动态分镜只调用剧本、图像与配音模型，并在本地合成可播放草稿；正式视频需要审阅通过后再次确认。完整制作模式则会明确提示连续执行全部步骤。": "発生しません。脚本・画像・配音モデルを使用し、ローカルで初稿を合成します。本番動画には承認と再確認が必要です。完全制作モードでは全工程の連続実行を明示します。",
+      "想为自己的产品接入多模态生成能力？": "自分の製品にマルチモーダル生成を組み込めますか？",
+      "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站": "DramaStudio 自体が HeFu のアプリ連携で構築された例です。HeFu アカウント認証、共有ウォレットの従量課金、テキスト・画像・動画・音声の統一認証と請求を利用できます。画像と動画はジョブとして送信され、上限付きのポーリングで取得するためコールバックは不要です。開発者はメインサイトの",
+      "了解客户端接入流程，在": "でクライアント導入手順を、",
+      "查看文本、图片、视频、语音接口细节。": "でテキスト・画像・動画・音声の API 詳細を確認できます。",
+      "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站应用接入了解客户端接入流程，在接口文档查看文本、图片、视频、语音接口细节。": "DramaStudio 自体が HeFu のアプリ連携で構築された例です。HeFu アカウント認証、共有ウォレットの従量課金、テキスト・画像・動画・音声の統一認証と請求を利用できます。画像と動画はジョブとして送信され、上限付きのポーリングで取得するためコールバックは不要です。メインサイトのアプリ連携でクライアント導入手順を、API ドキュメントでテキスト・画像・動画・音声の API 詳細を確認できます。",
+      "模型广场": "モデル一覧",
+      "应用接入": "アプリ連携"
+    },
+    "ko": {
+      "企业服务": "기업용",
+      "合富宝 AI 平台": "HeFu AI 플랫폼",
+      "适用团队": "적합한 팀",
+      "功能": "기능",
+      "流程": "제작 흐름",
+      "计费": "요금",
+      "常见问题": "자주 묻는 질문",
+      "开始创作": "제작 시작",
+      "进入工作台": "워크벤치 열기",
+      "合富剧创": "",
+      "🎬 短剧前期制作 · 可编辑分镜 · 团队审阅 · 多语言本地化": "🎬 숏드라마 사전 제작 · 편집 가능한 스토리보드 · 팀 검토 · 다국어 현지화",
+      "短剧前期制作，团队先审阅，": "팀이 검토하는 숏드라마 사전 제작,",
+      "编辑每个分镜，再生成媒体": "모든 스토리보드를 편집한 후 미디어 생성",
+      "面向短剧工作室、出海内容团队与代理机构：从创意或已有剧本创建可编辑分镜，组织成员逐镜评论确认后，再按需生成画面、视频与配音；支持中英日韩语言版本，减少无效重试。": "숏드라마 스튜디오, 글로벌 콘텐츠 팀, 제작 대행사를 위한 도구입니다. 아이디어나 기존 대본을 편집 가능한 스토리보드로 만들고 샷별로 검토한 후 필요한 이미지·영상·더빙만 생성하세요. 중국어·영어·일본어·한국어 버전도 지원합니다.",
+      "使用 HeFu 账号，从剧本开始 →": "HeFu 계정으로 기존 대본부터 시작 →",
+      "查看真实输出示例": "실제 결과 예시 보기",
+      "了解六步流程": "6단계 제작 흐름 살펴보기",
+      "授权登录与查看引导不扣费 · AI 生成需主动提交并按主站实际用量计费 · 先从可审阅文本成果开始": "인증과 안내 보기는 무료 · AI 생성은 직접 제출하며 메인 사이트의 실제 사용량에 따라 과금 · 검토 가능한 텍스트 결과부터 시작",
+      "为持续交付的短剧团队而设计": "숏드라마를 지속적으로 제작하는 팀을 위한 설계",
+      "短剧工作室": "숏드라마 스튜디오",
+      "把多集剧本、角色设定与分镜集中在同一项目，先审阅再生成，保留逐镜修改空间。": "여러 회차의 대본, 캐릭터 설정, 스토리보드를 한 프로젝트에서 관리합니다. 생성 전에 검토하고 샷별 편집 자유도를 유지하세요.",
+      "出海内容团队": "글로벌 콘텐츠 팀",
+      "用中英日韩剧本与文案支持多市场版本，结合角色参考、固定音色和三种比例组织制作。": "중국어·영어·일본어·한국어 대본과 카피로 시장별 버전을 만들고, 캐릭터 참조, 고정 음색, 세 가지 화면 비율을 활용할 수 있습니다.",
+      "代理机构": "제작 대행사",
+      "围绕具体镜头收集团队意见，交付可继续编辑的首版、字幕成片和素材包，便于进入后续制作。": "샷별로 팀 의견을 수렴하고 편집 가능한 초안, 자막 영상, 소재 패키지를 후속 제작 단계로 전달할 수 있습니다.",
+      "从前期审阅到首版交付，关键环节都可修改": "사전 검토부터 초안 전달까지 모든 핵심 단계를 편집",
+      "四语剧本与文案": "4개 언어 대본 및 카피",
+      "剧本与文案支持中/英/日/韩生成；大纲分集与版本管理保留修改记录，可按市场分别生成与编辑，再由团队审校。": "중국어·영어·일본어·한국어로 대본과 카피를 생성합니다. 회차 구성과 버전 기록을 유지하며 시장별로 편집하고 팀이 검토할 수 있습니다.",
+      "可编辑分镜与单镜重生成": "편집 가능한 스토리보드와 샷별 재생성",
+      "调整景别、运镜、画面描述、台词与提示词；只重做需要修改的镜头，不必整集重来。": "샷 크기, 카메라 움직임, 장면 설명, 대사, 프롬프트를 조정합니다. 수정이 필요한 샷만 다시 생성하면 되므로 전체 회차를 다시 만들 필요가 없습니다.",
+      "角色参考与固定音色": "캐릭터 참조 및 고정 음색",
+      "角色设定卡、参考图与固定音色为生成提供统一依据；跨镜效果仍需逐镜检查。": "캐릭터 카드, 참조 이미지, 고정 음색을 생성의 공통 기준으로 사용합니다. 샷 간 결과는 각각 확인해야 합니다.",
+      "组织内逐镜评论": "조직 내 샷별 댓글",
+      "组织成员在具体镜头下发表评论、确认修改意见；评论需登录，仅限组织成员，适合内部审阅。": "조직 구성원이 각 샷에 댓글을 남기고 수정 방향을 조율합니다. 로그인한 조직 구성원만 사용할 수 있는 내부 검토 기능입니다.",
+      "配音与时间线": "더빙 및 타임라인",
+      "按角色生成配音、添加背景音乐；在时间线重排、裁剪、停用镜头并设置片头片尾。": "캐릭터별 더빙을 생성하고 BGM을 추가합니다. 타임라인에서 샷 순서 변경, 트리밍, 비활성화, 오프닝·엔딩 카드를 설정할 수 있습니다.",
+      "三比例字幕与素材导出": "세 가지 화면 비율, 자막 및 소재 내보내기",
+      "导出 9:16 / 16:9 / 1:1 字幕成片，或打包图片、视频、音频等整集素材，保留后续制作空间。": "9:16·16:9·1:1 자막 영상을 내보내거나 회차의 이미지·영상·오디오를 묶어 후속 편집에 활용할 수 있습니다.",
+      "先确认分镜，再生成所需镜头": "스토리보드를 확인한 후 필요한 샷만 생성",
+      "完整保留剧本、分镜、画面、视频、配音与导出能力；把团队确认放在媒体生成前，减少无效重试。": "대본, 스토리보드, 이미지, 영상, 더빙, 내보내기의 전체 흐름을 제공합니다. 미디어 생성 전에 팀이 확인해 불필요한 재시도를 줄입니다.",
+      "剧本与素材": "대본과 소재",
+      "可编辑分镜": "편집 가능한 스토리보드",
+      "团队逐镜审阅": "팀 샷별 검토",
+      "画面与视频": "이미지와 영상",
+      "字幕与素材导出": "자막 및 소재 내보내기",
+      "账号授权登录，使用合富宝共享钱包": "OAuth 로그인 및 공유 HeFu 지갑",
+      "合富剧创是合富宝 AI 平台的官方创作客户端：无需单独充值，授权登录后按所选档位与实际模型用量，从合富宝共享钱包扣费；价格与官网一致，调用记录在控制台可查。": "DramaStudio는 HeFu AI 플랫폼의 공식 제작 클라이언트입니다. 별도 충전 없이 인증 후 선택한 등급과 실제 모델 사용량에 따라 공유 지갑에서 결제됩니다. 가격은 공식 사이트와 동일하며 호출 기록은 콘솔에서 확인할 수 있습니다.",
+      "基础档": "베이직",
+      "标准档": "스탠더드",
+      "旗舰档": "프리미엄",
+      "轻量模型 · 高频低成本": "경량 모델 · 일상 제작 비용 절감",
+      "主力模型 · 能力均衡（默认）": "품질과 비용의 균형(기본값)",
+      "顶级模型 · 关键场景": "고성능 모델 · 핵심 장면용",
+      "已有剧本：创建可审阅分镜 →": "기존 대본: 검토 가능한 스토리보드 만들기 →",
+      "只有创意：先起草剧本 →": "아이디어만 있다면: 대본 초안부터 작성 →",
+      "余额与账单统一在": "잔액과 결제는",
+      "控制台管理 · 本平台不单独收费": "콘솔에서 통합 관리 · DramaStudio 별도 과금 없음",
+      "合富剧创适合哪些团队？": "DramaStudio는 어떤 팀에 적합한가요?",
+      "面向持续交付多集、多语言、多版本内容的短剧工作室、出海内容团队与代理机构。它用于短剧创作、组织内逐镜审阅和可编辑首版交付；生成结果仍需人工复核，不承诺直接达到发布或投流品质。": "여러 회차, 언어, 버전을 지속적으로 제작하는 스튜디오, 글로벌 팀, 대행사에 적합합니다. 사전 제작, 조직 내 샷 검토, 편집 가능한 초안 전달을 지원합니다. 생성 결과는 사람이 검토해야 하며 바로 공개하거나 광고에 사용할 수 있는 품질을 보장하지 않습니다.",
+      "团队如何逐镜审阅？": "팀에서 샷을 검토하는 방법은?",
+      "组织成员可在具体镜头下发表评论，结合可编辑分镜、单镜重生成与时间线集中确认修改意见。评论需登录且仅限组织成员，用于团队内部审阅。": "조직 구성원이 각 샷에 댓글을 달고 편집 가능한 스토리보드, 샷별 재생성, 타임라인으로 수정 사항을 조율합니다. 댓글은 로그인한 조직 구성원만 사용할 수 있는 내부 검토 기능입니다.",
+      "可编辑分镜怎样帮助短剧前期制作？": "편집 가능한 스토리보드는 숏드라마 사전 제작에 어떻게 도움이 되나요?",
+      "你可以粘贴已有剧本或先起草剧本，再把文本拆成包含景别、运镜、画面描述、台词与时长的分镜。每项都能修改，团队或客户可先审阅文本和后续画面，确认后再主动提交所需媒体生成。": "기존 대본을 붙여넣거나 초안을 작성한 후 숏 크기, 촬영 움직임, 화면 설명, 대사와 길이를 포함한 숏으로 나눕니다. 모든 항목을 편집할 수 있으며 팀이나 고객이 텍스트와 후속 화면을 검토한 후 필요한 미디어 생성을 직접 제출할 수 있습니다.",
+      "需要注册新账号吗？": "새 계정이 필요한가요?",
+      "不需要。使用合富宝 AI 平台账号授权登录即可；还没有账号会在授权页引导注册。本平台不单独建账号。": "아니요. HeFu AI 플랫폼 계정으로 인증하면 됩니다. 계정이 없으면 인증 페이지에서 가입을 안내합니다. DramaStudio 전용 계정은 생성되지 않습니다.",
+      "生成费用怎么计算？": "생성 요금은 어떻게 계산되나요?",
+      "按你在客户端选择的档位（基础/标准/旗舰）调用模型，费用从合富宝余额按官网同价扣除；图像按张、对话按文本用量，调用明细在": "선택한 등급과 실제 모델 사용량에 따라 공유 잔액에서 공식 사이트와 같은 가격으로 차감됩니다. 이미지·텍스트·영상·음성은 표시 단가가 적용되며 호출 내역은",
+      "控制台「调用记录」可查。使用指南中的动态演示只展示界面流程，不生成内容也不产生费用。": "콘솔의 호출 기록에서 확인할 수 있습니다. 가이드의 동적 데모는 화면 흐름만 보여주며 콘텐츠를 생성하거나 요금을 청구하지 않습니다.",
+      "支持哪些语言？": "지원 언어는 무엇인가요?",
+      "工作台界面与营销页均支持中文/English/日本語/한국어。剧本与文案支持中/英/日/韩生成，可按市场分别编辑并人工审校；配音支持中英文自动识别与情感。": "워크벤치와 이 소개 페이지는 중국어·영어·일본어·한국어를 지원합니다. 대본과 카피도 네 가지 언어로 생성하고 시장별로 편집·검토할 수 있습니다. 중국어와 영어 더빙은 자동 언어 인식과 감정 표현을 지원합니다.",
+      "首版和素材可以下载并继续修改吗？": "초안과 소재를 다운로드해 계속 편집할 수 있나요?",
+      "可下载图片、视频、音频、字幕成片与整集素材压缩包；分镜、提示词与时间线可继续编辑，便于交付后修改。权利归属与使用范围依适用法律、素材授权及上游模型规则确定，发布或商用前应人工复核。": "이미지, 영상, 오디오, 자막 영상, 회차 소재 ZIP을 다운로드할 수 있습니다. 스토리보드, 프롬프트, 타임라인도 계속 편집할 수 있습니다. 권리와 사용 범위는 법률, 소재 라이선스, 모델 약관에 따르며 공개·상업 사용 전에 검토해야 합니다.",
+      "可以用自己的图片和视频吗？": "내 이미지와 영상을 사용할 수 있나요?",
+      "可以。镜头支持上传本地图片/视频直接作为画面（外部 AI 图、实拍素材均可接入），角色参考图与背景音乐也支持上传。": "네. 직접 촬영한 영상, AI 생성 이미지, 캐릭터 참조 이미지, 배경 음악을 업로드해 사용할 수 있습니다.",
+      "支持私有化部署吗？": "프라이빗 배포를 지원하나요?",
+      "支持。团队/企业可选择 Docker 私有化部署（数据完全本地），联系合富宝平台咨询。": "네. 팀과 기업은 데이터를 로컬에서 관리하는 Docker 프라이빗 배포를 선택할 수 있습니다. 자세한 내용은 HeFu에 문의하세요.",
+      "合富剧创官网": "DramaStudio",
+      "· 合富宝 AI 平台官方创作客户端": "· HeFu AI 플랫폼 공식 제작 클라이언트",
+      "合富宝主站": "HeFu 플랫폼",
+      "模型定价": "모델 가격",
+      "接口文档": "API 문서",
+      "创作服务规则": "제작 서비스 규칙",
+      "隐私政策": "개인정보 처리방침",
+      "© 2026 合富剧创 · 由合富宝 AI 平台驱动": "© 2026 DramaStudio · Powered by HeFu AI Platform",
+      "示例": "결과 예시",
+      "观看输出示例": "결과 예시 보기",
+      "先了解实际输出，再决定是否开始": "실제 결과를 확인한 후 시작하세요",
+      "示例展示短剧画面、镜头与配音的组织形式；生成结果仍需人工审阅，不承诺演示素材已达到广告投放品质。": "화면, 숏, 더빙의 구성 예시를 보여줍니다. 생성 결과는 사람이 검토해야 하며 데모 소재가 바로 광고에 적합한 품질이라고 약속하지 않습니다.",
+      "真实输出示例 · 仅供体验参考": "실제 결과 예시 · 평가용",
+      "城市镜头与动态画面示例": "도시 숏과 동적 화면 예시",
+      "在实际工作台中，你可以先得到带画面与配音的动态分镜，逐镜确认后再生成正式视频，最后导出字幕成片或整集素材。": "작업대에서 화면과 더빙이 있는 애니매틱을 만들고 숏별 승인 후 본편 영상을 생성한 뒤 자막 영상이나 회차 소재를 납품할 수 있습니다.",
+      "这个示例怎样完成": "이 예시의 제작 과정",
+      "生产视频示例使用 AI 生成镜头素材，经人工筛选、排序与剪辑整理，并在导出前人工复核；内置回退素材仅用于界面演示。示例用于了解工作流程，不代表每次生成结果或广告投放品质。": "프로덕션 영상 예시는 AI가 생성한 숏 소재를 사람이 선별하고 순서를 정해 편집한 뒤 내보내기 전에 검토했습니다. 내장 대체 소재는 화면 시연 전용입니다. 제작 흐름을 보여주는 예시이며 모든 생성 결과나 광고 집행 가능 품질을 보장하지 않습니다.",
+      "从已有剧本开始": "기존 대본으로 시작",
+      "查看六步使用指南 →": "6단계 사용 안내 보기 →",
+      "动态分镜与批准门禁": "애니매틱과 승인 단계",
+      "先合成带画面与配音的可播放草稿；通过会绑定当前画面，内容变更后重新审阅，避免未确认镜头直接进入正式制作。": "화면과 더빙이 있는 재생 가능한 초안을 만듭니다. 승인은 현재 화면에 연결되고 변경 후 재검토가 필요하여 미승인 숏의 제작을 방지합니다.",
+      "客户免登录审阅": "로그인 없는 고객 검토",
+      "项目管理者可创建限时、可撤销的审阅链接；客户查看画面与配音后，提交通过或具体修改意见。": "관리자가 기한 제한과 취소 기능이 있는 링크를 만듭니다. 고객은 화면과 더빙을 확인하고 승인 또는 구체적인 수정 의견을 제출할 수 있습니다.",
+      "语言版本与资产复用": "언어 버전과 소재 재사용",
+      "从源剧集创建中英日韩关联版本，本地化剧本与台词；画面、视频、参考与音效复用，配音在审校后按需生成。": "중국어, 영어, 일본어, 한국어 연결 버전을 만듭니다. 대본과 대사를 현지화하고 화면, 영상, 참조, 음향 효과를 재사용하며 더빙은 검토 후 생성합니다.",
+      "1. 输入创意或已有剧本": "1. 아이디어 또는 기존 대본 입력",
+      "登录后可直接输入创意并自动建项目；有剧本时也可新建剧集，在剧本页粘贴和保存。": "로그인 후 아이디어로 프로젝트를 자동 생성하거나 에피소드를 추가해 기존 대본을 붙여넣을 수 있습니다.",
+      "2. 默认生成动态分镜": "2. 기본으로 애니매틱 생성",
+      "选择题材、语言与画幅后，生成剧本、主体、分镜画面和配音。此阶段不包含正式镜头视频。": "장르, 언어, 화면 비율을 선택해 대본, 주체, 스토리보드 이미지와 더빙을 생성합니다. 본편 숏 영상은 포함하지 않습니다.",
+      "3. 团队与客户逐镜审阅": "3. 팀과 고객의 숏별 검토",
+      "在分镜页切换视觉卡片或专业表格；内部成员直接审阅，也可把限时链接发给客户。": "시각 카드와 전문가 표를 전환하고 팀에서 직접 검토하거나 기한 제한 링크를 고객에게 공유합니다.",
+      "4. 批准后再生成正式视频": "4. 승인 후 본편 영상 생성",
+      "正式确认页展示待制作镜头数与总秒数，已有画面和配音继续复用，费用按主站实际用量计算。": "확인 페이지에 제작 대기 숏 수와 총 시간을 표시합니다. 기존 화면과 더빙을 재사용하고 메인 사이트의 실제 사용량으로 요금을 계산합니다.",
+      "5. 需要时创建语言版本": "5. 필요할 때 언어 버전 생성",
+      "在工作台点“语言版本”，本地化剧本与台词；已有媒体复用，目标语言配音单独审校生成。": "작업대에서 언어 버전을 선택해 대본과 대사를 현지화합니다. 기존 미디어를 재사용하고 대상 언어 더빙은 별도로 검토하고 생성합니다.",
+      "6. 人工复核并交付": "6. 사람의 검토와 납품",
+      "在时间线调整镜头，在导出页设置字幕、背景音乐、AI 标识与响度，下载 MP4 或素材包进入后续流程。": "타임라인에서 숏을 조정하고 자막, BGM, AI 표시와 음량을 설정한 뒤 MP4 또는 소재 패키지를 다운로드합니다.",
+      "客户没有合富宝账号，也能审阅吗？": "HeFu 계정 없이 고객이 검토할 수 있나요?",
+      "可以。项目所有者或组织管理员创建限时审阅链接后，客户无需登录即可查看启用镜头的画面、配音与评论，并提交通过或修改意见。链接可撤销，过期或创建者失去权限后不可继续使用。": "네. 소유자나 조직 관리자가 기한 제한 링크를 만들면 고객은 로그인 없이 활성 숏, 더빙과 댓글을 보고 승인 또는 수정 의견을 제출할 수 있습니다. 취소, 만료 또는 작성자 권한 상실 후에는 사용할 수 없습니다.",
+      "动态分镜会直接产生正式视频费用吗？": "애니매틱에 본편 영상 요금이 발생하나요?",
+      "不会。动态分镜只调用剧本、图像与配音模型，并在本地合成可播放草稿；正式视频需要审阅通过后再次确认。完整制作模式则会明确提示连续执行全部步骤。": "아니요. 대본, 이미지, 더빙 모델을 사용하고 로컬에서 초안을 합성합니다. 본편 영상은 승인과 추가 확인이 필요합니다. 전체 제작 모드는 모든 단계의 연속 실행을 명확히 안내합니다.",
+      "想为自己的产品接入多模态生成能力？": "자사 제품에 멀티모달 생성을 연동할 수 있나요?",
+      "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站": "DramaStudio 자체가 HeFu 앱 연동으로 구축된 사례입니다. HeFu 계정 인증, 공유 지갑의 사용량 과금, 텍스트·이미지·영상·음성의 통합 인증과 결제를 그대로 활용할 수 있습니다. 이미지와 영상은 작업으로 제출되어 제한된 폴링으로 결과를 받으므로 콜백이 필요 없습니다. 개발자는 메인 사이트의",
+      "了解客户端接入流程，在": "에서 클라이언트 연동 절차를 확인하고",
+      "查看文本、图片、视频、语音接口细节。": "에서 텍스트, 이미지, 영상, 음성 API 세부 사항을 확인할 수 있습니다.",
+      "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站应用接入了解客户端接入流程，在接口文档查看文本、图片、视频、语音接口细节。": "DramaStudio 자체가 HeFu 앱 연동으로 구축된 사례입니다. HeFu 계정 인증, 공유 지갑의 사용량 과금, 텍스트·이미지·영상·음성의 통합 인증과 결제를 그대로 활용할 수 있습니다. 이미지와 영상은 작업으로 제출되어 제한된 폴링으로 결과를 받으므로 콜백이 필요 없습니다. 메인 사이트의 앱 연동에서 클라이언트 연동 절차를 확인하고 API 문서에서 텍스트, 이미지, 영상, 음성 API 세부 사항을 확인할 수 있습니다.",
+      "模型广场": "모델 목록",
+      "应用接入": "앱 연동"
+    }
+  },
+  "meta": {
+    "zh": {
+      "lang": "zh-CN",
+      "title": "合富剧创 — 短剧创作、团队审阅与多语言本地化",
+      "socialTitle": "合富剧创 — 短剧创作与多语言本地化",
+      "description": "面向短剧工作室、出海内容团队与代理机构：从剧本与素材到可编辑分镜、组织成员逐镜评论、画面/视频/配音及多比例字幕与素材导出。",
+      "locale": "zh_CN"
+    },
+    "en": {
+      "lang": "en",
+      "title": "DramaStudio | Short-Drama Preproduction & Editable Storyboards",
+      "socialTitle": "DramaStudio — Editable Storyboards for Short-Drama Teams",
+      "description": "Plan short-drama preproduction with editable storyboards, team review, multilingual localization and controlled AI media generation. Start with a HeFu account.",
+      "locale": "en_US",
+      "keywords": "short-drama preproduction,editable storyboards,team review,multilingual localization,AI script,shot review,AI storyboard,animatic,text-to-image,image-to-video,AI video generation,voiceover,subtitled export,asset export,DramaStudio",
+      "schema": {
+        "category": "Short-drama creation and multilingual localization",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires a modern browser with JavaScript support",
+        "description": "DramaStudio is the official HeFu creation client for short-drama studios, global content teams and agencies. Create scripts, editable storyboards, team reviews, visuals, video, voiceovers, timelines and subtitled exports with human review before publication.",
+        "featureList": "Chinese, English, Japanese and Korean scripts and copy; Editable storyboards and single-shot regeneration; Character references and fixed voices; Organization and client shot review; Visual, video, voiceover and background music generation; Timeline editing, subtitles and three aspect ratios; MP4 and episode asset export; HeFu OAuth and shared-wallet usage billing"
+      }
+    },
+    "ja": {
+      "lang": "ja",
+      "title": "DramaStudio — ショートドラマ制作・チームレビュー・多言語化",
+      "socialTitle": "DramaStudio — ショートドラマ制作と多言語化",
+      "description": "脚本と素材を編集可能な絵コンテに変換し、チームでショットレビュー。画像・動画・ナレーション生成、字幕と素材のエクスポートに対応。",
+      "locale": "ja_JP"
+    },
+    "ko": {
+      "lang": "ko",
+      "title": "DramaStudio — 숏드라마 제작, 팀 검토 및 다국어 현지화",
+      "socialTitle": "DramaStudio — 숏드라마 제작 및 다국어 현지화",
+      "description": "대본과 소재를 편집 가능한 스토리보드로 만들고 팀에서 샷별로 검토한 후 이미지·영상·더빙을 생성하고 자막과 소재를 내보내세요.",
+      "locale": "ko_KR"
+    }
+  }
+}
+  </script>
+  <title>合富剧创 — 短剧创作、团队审阅与多语言本地化</title>
+  <meta name="description" content="面向短剧工作室、出海内容团队与代理机构：从中英日韩剧本/文案与素材，到可编辑分镜、组织成员逐镜评论、角色参考与固定音色、画面/视频/配音及三比例字幕与素材导出。先确认分镜再生成所需镜头，交付可编辑首版；合富宝账号授权与共享钱包计费。">
+  <meta name="keywords" content="短剧创作,短剧工作室,出海内容团队,短剧代理机构,AI剧本,可编辑分镜,团队审阅,多语言本地化,短剧出海,角色参考,AI配音,素材导出,文生图,图生视频,AI视频生成,多模态创作,DramaStudio">
+  <meta name="author" content="合富宝 AI 平台">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://drama.hefu.hk/home.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="合富剧创">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://drama.hefu.hk/home.html">
+  <meta property="og:title" content="合富剧创 — 短剧创作与多语言本地化">
+  <meta property="og:description" content="从剧本与素材到可审阅分镜和可编辑首版，支持组织成员逐镜评论、中英日韩剧本/文案及多比例导出。">
+  <meta property="og:image" content="https://drama.hefu.hk/icons/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="合富剧创 — 短剧创作与多语言本地化">
+  <meta name="twitter:description" content="面向短剧制作与出海本地化团队：可编辑分镜、组织内逐镜审阅、按需生成镜头、配音与三比例字幕及素材导出。">
+  <meta name="twitter:image" content="https://drama.hefu.hk/icons/og-banner.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "合富剧创",
+        "alternateName": "DramaStudio",
+        "url": "https://drama.hefu.hk/home.html",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "短剧创作与多语言本地化",
+        "operatingSystem": "任意（Web 浏览器）",
+        "browserRequirements": "需要支持 JavaScript 的现代浏览器",
+        "description": "合富宝 AI 平台官方创作客户端，面向短剧工作室、出海内容团队与代理机构。从剧本与素材到可审阅分镜和可编辑首版，支持中英日韩剧本/文案、组织成员逐镜评论、角色参考与固定音色、单镜重生成、画面/视频/配音、时间线及三比例字幕与素材导出。",
+        "publisher": { "@type": "Organization", "name": "合富宝 AI 平台", "url": "https://hefu.hk" },
+        "featureList": "中英日韩剧本与文案生成、大纲分集与版本管理; 可编辑分镜（景别/运镜/画面描述/台词/情感/时长）与单镜重生成; 角色设定卡、参考图与固定音色; 组织成员逐镜评论与内部审阅; 批量生图、图生视频、角色配音与背景音乐; 时间线重排、时长调整、镜头停用与标题卡; 9:16/16:9/1:1 字幕成片、MP4 与整集素材压缩包导出; 合富宝账号授权登录与共享钱包按量计费"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "合富剧创适合哪些团队？", "acceptedAnswer": { "@type": "Answer", "text": "面向持续交付多集、多语言、多版本内容的短剧工作室、出海内容团队与代理机构。它用于短剧创作、组织内逐镜审阅和可编辑首版交付；生成结果仍需人工复核，不承诺直接达到发布或投流品质。" } },
+          { "@type": "Question", "name": "团队如何逐镜审阅？", "acceptedAnswer": { "@type": "Answer", "text": "组织成员可在具体镜头下发表评论，结合可编辑分镜、单镜重生成与时间线集中确认修改意见。评论需登录且仅限组织成员，用于团队内部审阅。" } },
+          { "@type": "Question", "name": "可编辑分镜怎样帮助短剧前期制作？", "acceptedAnswer": { "@type": "Answer", "text": "你可以粘贴已有剧本或先起草剧本，再把文本拆成包含景别、运镜、画面描述、台词与时长的分镜。每项都能修改，团队或客户可先审阅文本和后续画面，确认后再主动提交所需媒体生成。" } },
+          { "@type": "Question", "name": "需要注册新账号吗？", "acceptedAnswer": { "@type": "Answer", "text": "不需要。使用合富宝 AI 平台账号授权登录即可；还没有账号会在授权页引导注册。本平台不单独建账号。" } },
+          { "@type": "Question", "name": "生成费用怎么计算？", "acceptedAnswer": { "@type": "Answer", "text": "按你在客户端选择的档位（基础/标准/旗舰）调用模型，费用从合富宝余额按官网同价扣除；图像按张、对话按文本用量，调用明细在 hefu.hk 控制台「调用记录」可查。" } },
+          { "@type": "Question", "name": "支持哪些语言？", "acceptedAnswer": { "@type": "Answer", "text": "工作台界面与营销页均支持中文/English/日本語/한국어。剧本与文案支持中/英/日/韩生成，可按市场分别编辑并人工审校；配音支持中英文自动识别与情感。" } },
+          { "@type": "Question", "name": "首版和素材可以下载并继续修改吗？", "acceptedAnswer": { "@type": "Answer", "text": "可下载图片、视频、音频、字幕成片与整集素材压缩包；分镜、提示词与时间线可继续编辑，便于交付后修改。权利归属与使用范围依适用法律、素材授权及上游模型规则确定，发布或商用前应人工复核。" } },
+          { "@type": "Question", "name": "可以用自己的图片和视频吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。镜头支持上传本地图片/视频直接作为画面（外部 AI 图、实拍素材均可接入），角色参考图与背景音乐也支持上传。" } },
+          { "@type": "Question", "name": "支持私有化部署吗？", "acceptedAnswer": { "@type": "Answer", "text": "支持。团队/企业可选择 Docker 私有化部署（数据完全本地），联系合富宝平台咨询。" } },
+          { "@type": "Question", "name": "想为自己的产品接入多模态生成能力？", "acceptedAnswer": { "@type": "Answer", "text": "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站应用接入了解客户端接入流程，在接口文档查看文本、图片、视频、语音接口细节。" } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <meta name="theme-color" content="#f6a723">
+  <!-- GA4_SCRIPT -->
+  <style>
+    :root { --brand1:#f6a723; --brand2:#f2703d; --ink:#1b2432; --mut:#5d6b81; --line:#e3e8f0; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--ink); background:#f6f8fc; font:15px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+    nav { position:sticky; top:0; background:#ffffffdd; backdrop-filter:blur(10px); border-bottom:1px solid var(--line); z-index:9; }
+    nav .wrap { display:flex; align-items:center; gap:22px; height:58px; }
+    .brand { display:flex; align-items:center; gap:9px; font-weight:800; font-size:16px; }
+    html[lang="zh-CN"] nav .brand .brand-latin{display:none;}
+    html:not([lang="zh-CN"]) nav .brand .brand-local{display:none;}
+    .logo { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--brand1),var(--brand2)); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; }
+    nav .links { display:flex; gap:18px; font-size:13.5px; color:var(--mut); flex:1; }
+    nav .links a:hover { color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; gap:7px; padding:10px 22px; border-radius:10px; font-size:14.5px; cursor:pointer; border:none; }
+    .btn.p { background:linear-gradient(135deg,#f6a723,#f2703d); color:#fff; }
+    .btn.p:hover { filter:brightness(1.1); }
+    .btn.g { background:#fff; border:1px solid var(--line); }
+    .btn.lg { padding:13px 28px; font-size:16px; }
+    header { text-align:center; padding:84px 0 70px;
+      background:radial-gradient(700px 340px at 20% 0%, rgba(246,167,35,.15), transparent 65%),
+                 radial-gradient(600px 320px at 85% 100%, rgba(242,112,61,.12), transparent 65%); }
+    .chip { display:inline-block; padding:5px 16px; border-radius:999px; font-size:13px; color:#9a5f00; background:rgba(240,161,60,.14); border:1px solid rgba(240,161,60,.45); }
+    h1 { font-size:42px; line-height:1.28; margin:20px 0 14px; }
+    h1 .grad { background:linear-gradient(92deg,#e08a1e 10%,#f2703d 55%,#d64a2e 95%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .sub { color:var(--mut); font-size:16.5px; max-width:760px; margin:0 auto 30px; }
+    .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .note { margin-top:16px; font-size:12.5px; color:var(--mut); }
+    h2 { text-align:center; font-size:27px; margin:0 0 30px; }
+    section { padding:64px 0; }
+    .section-sub { max-width:720px; margin:-16px auto 28px; text-align:center; color:var(--mut); }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; transition:transform .18s, box-shadow .18s; }
+    .card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(30,45,80,.10); }
+    .ico { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:12px; background:rgba(240,161,60,.13); }
+    .card b { display:block; margin-bottom:6px; font-size:15.5px; }
+    .card p { margin:0; color:var(--mut); font-size:13.5px; }
+    .steps { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+    .step { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 14px; min-width:120px; text-align:center; font-size:13.5px; }
+    .step .n { width:24px; height:24px; border-radius:999px; color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; background:linear-gradient(135deg,var(--brand1),var(--brand2)); }
+    .arrow { align-self:center; color:#9aa7ba; }
+    .bill { background:linear-gradient(135deg,#171d29,#232b3d); color:#e8edf4; border-radius:20px; padding:44px 34px; text-align:center; }
+    .bill h2 { color:#fff; }
+    .bill p { color:#aab6c8; max-width:680px; margin:0 auto 10px; }
+    .tiers { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin:26px 0; }
+    .tier { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:20px 30px; }
+    .tier b { display:block; font-size:17px; margin-bottom:4px; }
+    .tier span { color:#aab6c8; font-size:12.5px; }
+    details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px; max-width:760px; margin-inline:auto; }
+    summary { cursor:pointer; font-weight:600; }
+    details p { color:var(--mut); margin:10px 0 0; font-size:14px; }
+    footer { border-top:1px solid var(--line); padding:30px 0 40px; color:var(--mut); font-size:12.5px; text-align:center; }
+    footer a { color:#b26a00; margin:0 8px; }
+    .demo-layout { display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px; }
+    .demo-layout video { display:block;width:100%;aspect-ratio:16/9;background:#111827;border-radius:12px; }
+    .demo-copy h3 { margin:16px 0 8px;font-size:20px; }
+    .demo-copy p { color:var(--mut);font-size:14px; }
+    .demo-process { margin:14px 0 18px;padding:12px 14px;border-left:3px solid var(--brand1);background:#fff8eb;border-radius:0 10px 10px 0; }
+    .demo-process p { margin:4px 0 0;font-size:12.5px; }
+    .how-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;text-align:left; }
+    .how-grid > div { background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px; }
+    .how-grid b { font-size:14px; }
+    .how-grid p { color:var(--mut);font-size:13px;margin:6px 0 0; }
+    @media (max-width:900px){ .grid3{grid-template-columns:1fr 1fr;} .demo-layout{grid-template-columns:1fr;} }
+    @media (max-width:640px){
+      .grid3{grid-template-columns:1fr;} h1{font-size:30px;} nav .links{display:none;}
+      nav .wrap{gap:8px;padding-inline:12px;} nav .brand{gap:6px;font-size:14px;}
+      html[lang="zh-CN"] nav .brand .brand-latin{display:none;} nav #home-lang{margin-left:auto;max-width:86px;}
+      nav .btn.p{padding:8px 10px;font-size:12px;white-space:nowrap;}
+      header{padding:56px 0 48px;} section{padding:44px 0;} .card{padding:22px;}
+      .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));} .arrow{display:none;} .step{min-width:0;}
+      .how-grid{grid-template-columns:1fr;} .demo-layout{padding:16px;}
+    }
+    @media (max-width:400px){ .steps{grid-template-columns:1fr;} }
+    @media (max-width:360px){ nav .btn.p{display:none;} }
+  </style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="/home.html"><span class="logo">合</span><span class="brand-local">合富剧创</span><span class="brand-latin" style="color:var(--mut);font-weight:400;font-size:12px">DramaStudio</span></a>
+  <div class="links">
+    <a href="https://hefu.hk" data-main-link="/">合富宝 AI 平台</a>
+    <a href="#demo">示例</a><a href="/enterprise.html">企业服务</a><a href="#audiences">适用团队</a><a href="#features">功能</a><a href="#flow">流程</a><a href="#billing">计费</a><a href="#faq">常见问题</a>
+  </div>
+  <select id="home-lang" aria-label="Language / 语言" style="width:auto;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+  <a class="btn p" href="/api/auth/hefu/authorize" data-oauth-intent="idea" data-cta="nav-start">开始创作</a>
+</div></nav>
+
+<header class="wrap">
+  <span class="chip">🎬 短剧前期制作 · 可编辑分镜 · 团队审阅 · 多语言本地化</span>
+  <h1>短剧前期制作，团队先审阅，<br><span class="grad">编辑每个分镜，再生成媒体</span></h1>
+  <p class="sub">面向短剧工作室、出海内容团队与代理机构：从创意或已有剧本创建可编辑分镜，组织成员逐镜评论确认后，再按需生成画面、视频与配音；支持中英日韩语言版本，减少无效重试。</p>
+  <div class="cta">
+    <a class="btn p lg" href="/api/auth/hefu/authorize" data-oauth-intent="script" data-cta="hero-script">使用 HeFu 账号，从剧本开始 →</a>
+    <a class="btn g lg" href="#demo" data-cta="hero-demo">查看真实输出示例</a>
+    <a class="btn g lg" href="/?app=1#/guide" data-cta="hero-guide">了解六步流程</a>
+  </div>
+  <p class="note">授权登录与查看引导不扣费 · AI 生成需主动提交并按主站实际用量计费 · 先从可审阅文本成果开始</p>
+</header>
+
+<section id="demo" class="wrap" style="padding-top:0">
+  <h2>先了解实际输出，再决定是否开始</h2>
+  <p class="section-sub">示例展示短剧画面、镜头与配音的组织形式；生成结果仍需人工审阅，不承诺演示素材已达到广告投放品质。</p>
+  <div class="demo-layout">
+    <video id="home-demo-video" controls preload="none" poster="/samples/neon-city.jpg" src="/samples/city-motion.mp4"></video>
+    <div class="demo-copy">
+      <span class="chip">真实输出示例 · 仅供体验参考</span>
+      <h3 id="home-demo-title">城市镜头与动态画面示例</h3>
+      <p>在实际工作台中，你可以先得到带画面与配音的动态分镜，逐镜确认后再生成正式视频，最后导出字幕成片或整集素材。</p>
+      <div class="demo-process">
+        <b>这个示例怎样完成</b>
+        <p>生产视频示例使用 AI 生成镜头素材，经人工筛选、排序与剪辑整理，并在导出前人工复核；内置回退素材仅用于界面演示。示例用于了解工作流程，不代表每次生成结果或广告投放品质。</p>
+      </div>
+      <div class="row" style="flex-wrap:wrap;gap:8px">
+        <a class="btn g" href="/?app=1#/guide" data-cta="demo-guide">查看六步使用指南 →</a>
+        <a class="btn p" href="/api/auth/hefu/authorize" data-oauth-intent="script" data-cta="demo-start">从已有剧本开始</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="audiences" class="wrap" style="padding-top:0">
+  <h2>为持续交付的短剧团队而设计</h2>
+  <div class="grid3">
+    <div class="card"><div class="ico">🎬</div><b>短剧工作室</b><p>把多集剧本、角色设定与分镜集中在同一项目，先审阅再生成，保留逐镜修改空间。</p></div>
+    <div class="card"><div class="ico">🌐</div><b>出海内容团队</b><p>用中英日韩剧本与文案支持多市场版本，结合角色参考、固定音色和三种比例组织制作。</p></div>
+    <div class="card"><div class="ico">🤝</div><b>代理机构</b><p>围绕具体镜头收集团队意见，交付可继续编辑的首版、字幕成片和素材包，便于进入后续制作。</p></div>
+  </div>
+</section>
+
+<section id="features" class="wrap" style="padding-top:0">
+  <h2>从前期审阅到首版交付，关键环节都可修改</h2>
+  <div class="grid3">
+    <div class="card"><div class="ico">✍️</div><b>四语剧本与文案</b><p>剧本与文案支持中/英/日/韩生成；大纲分集与版本管理保留修改记录，可按市场分别生成与编辑，再由团队审校。</p></div>
+    <div class="card"><div class="ico">🎞️</div><b>可编辑分镜与单镜重生成</b><p>调整景别、运镜、画面描述、台词与提示词；只重做需要修改的镜头，不必整集重来。</p></div>
+    <div class="card"><div class="ico">🎭</div><b>角色参考与固定音色</b><p>角色设定卡、参考图与固定音色为生成提供统一依据；跨镜效果仍需逐镜检查。</p></div>
+    <div class="card"><div class="ico">💬</div><b>组织内逐镜评论</b><p>组织成员在具体镜头下发表评论、确认修改意见；评论需登录，仅限组织成员，适合内部审阅。</p></div>
+    <div class="card"><div class="ico">🎙️</div><b>配音与时间线</b><p>按角色生成配音、添加背景音乐；在时间线重排、裁剪、停用镜头并设置片头片尾。</p></div>
+    <div class="card"><div class="ico">📤</div><b>三比例字幕与素材导出</b><p>导出 9:16 / 16:9 / 1:1 字幕成片，或打包图片、视频、音频等整集素材，保留后续制作空间。</p></div>
+    <div class="card"><div class="ico">🎞️</div><b>动态分镜与批准门禁</b><p>先合成带画面与配音的可播放草稿；通过会绑定当前画面，内容变更后重新审阅，避免未确认镜头直接进入正式制作。</p></div>
+    <div class="card"><div class="ico">🔗</div><b>客户免登录审阅</b><p>项目管理者可创建限时、可撤销的审阅链接；客户查看画面与配音后，提交通过或具体修改意见。</p></div>
+    <div class="card"><div class="ico">🌍</div><b>语言版本与资产复用</b><p>从源剧集创建中英日韩关联版本，本地化剧本与台词；画面、视频、参考与音效复用，配音在审校后按需生成。</p></div>
+  </div>
+</section>
+
+<section id="flow" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>先确认分镜，再生成所需镜头</h2>
+    <p class="section-sub">完整保留剧本、分镜、画面、视频、配音与导出能力；把团队确认放在媒体生成前，减少无效重试。</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span>剧本与素材</div><span class="arrow">→</span>
+      <div class="step"><span class="n">2</span>可编辑分镜</div><span class="arrow">→</span>
+      <div class="step"><span class="n">3</span>团队逐镜审阅</div><span class="arrow">→</span>
+      <div class="step"><span class="n">4</span>画面与视频</div><span class="arrow">→</span>
+      <div class="step"><span class="n">5</span>配音与时间线</div><span class="arrow">→</span>
+      <div class="step"><span class="n">6</span>字幕与素材导出</div>
+    </div>
+    <div class="how-grid">
+      <div><b>1. 输入创意或已有剧本</b><p>登录后可直接输入创意并自动建项目；有剧本时也可新建剧集，在剧本页粘贴和保存。</p></div>
+      <div><b>2. 默认生成动态分镜</b><p>选择题材、语言与画幅后，生成剧本、主体、分镜画面和配音。此阶段不包含正式镜头视频。</p></div>
+      <div><b>3. 团队与客户逐镜审阅</b><p>在分镜页切换视觉卡片或专业表格；内部成员直接审阅，也可把限时链接发给客户。</p></div>
+      <div><b>4. 批准后再生成正式视频</b><p>正式确认页展示待制作镜头数与总秒数，已有画面和配音继续复用，费用按主站实际用量计算。</p></div>
+      <div><b>5. 需要时创建语言版本</b><p>在工作台点“语言版本”，本地化剧本与台词；已有媒体复用，目标语言配音单独审校生成。</p></div>
+      <div><b>6. 人工复核并交付</b><p>在时间线调整镜头，在导出页设置字幕、背景音乐、AI 标识与响度，下载 MP4 或素材包进入后续流程。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="billing" class="wrap">
+  <div class="bill">
+    <h2>账号授权登录，使用合富宝共享钱包</h2>
+    <p>合富剧创是合富宝 AI 平台的官方创作客户端：无需单独充值，授权登录后按所选档位与实际模型用量，从合富宝共享钱包扣费；价格与官网一致，调用记录在控制台可查。</p>
+    <div class="tiers">
+      <div class="tier"><b>基础档</b><span>轻量模型 · 高频低成本</span></div>
+      <div class="tier"><b>标准档</b><span>主力模型 · 能力均衡（默认）</span></div>
+      <div class="tier"><b>旗舰档</b><span>顶级模型 · 关键场景</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn p lg" href="/api/auth/hefu/authorize" data-oauth-intent="script" data-cta="billing-script">已有剧本：创建可审阅分镜 →</a>
+      <a class="btn g lg" href="/api/auth/hefu/authorize" data-oauth-intent="idea" data-cta="billing-idea">只有创意：先起草剧本 →</a>
+    </div>
+    <p style="margin-top:14px;font-size:12px">余额与账单统一在 <span data-main-host>hefu.hk</span> 控制台管理 · 本平台不单独收费</p>
+  </div>
+</section>
+
+<section id="faq" class="wrap" style="padding-top:0">
+  <h2>常见问题</h2>
+  <details open><summary>合富剧创适合哪些团队？</summary><p>面向持续交付多集、多语言、多版本内容的短剧工作室、出海内容团队与代理机构。它用于短剧创作、组织内逐镜审阅和可编辑首版交付；生成结果仍需人工复核，不承诺直接达到发布或投流品质。</p></details>
+  <details><summary>团队如何逐镜审阅？</summary><p>组织成员可在具体镜头下发表评论，结合可编辑分镜、单镜重生成与时间线集中确认修改意见。评论需登录且仅限组织成员，用于团队内部审阅。</p></details>
+  <details><summary>客户没有合富宝账号，也能审阅吗？</summary><p>可以。项目所有者或组织管理员创建限时审阅链接后，客户无需登录即可查看启用镜头的画面、配音与评论，并提交通过或修改意见。链接可撤销，过期或创建者失去权限后不可继续使用。</p></details>
+  <details><summary>动态分镜会直接产生正式视频费用吗？</summary><p>不会。动态分镜只调用剧本、图像与配音模型，并在本地合成可播放草稿；正式视频需要审阅通过后再次确认。完整制作模式则会明确提示连续执行全部步骤。</p></details>
+  <details><summary>可编辑分镜怎样帮助短剧前期制作？</summary><p>你可以粘贴已有剧本或先起草剧本，再把文本拆成包含景别、运镜、画面描述、台词与时长的分镜。每项都能修改，团队或客户可先审阅文本和后续画面，确认后再主动提交所需媒体生成。</p></details>
+  <details><summary>需要注册新账号吗？</summary><p>不需要。使用合富宝 AI 平台账号授权登录即可；还没有账号会在授权页引导注册。本平台不单独建账号。</p></details>
+  <details><summary>生成费用怎么计算？</summary><p>按你在客户端选择的档位（基础/标准/旗舰）调用模型，费用从合富宝余额按官网同价扣除；图像按张、对话按文本用量，调用明细在 <span data-main-host>hefu.hk</span> 控制台「调用记录」可查。使用指南中的动态演示只展示界面流程，不生成内容也不产生费用。</p></details>
+  <details><summary>支持哪些语言？</summary><p>工作台界面与营销页均支持中文/English/日本語/한국어。剧本与文案支持中/英/日/韩生成，可按市场分别编辑并人工审校；配音支持中英文自动识别与情感。</p></details>
+  <details><summary>首版和素材可以下载并继续修改吗？</summary><p>可下载图片、视频、音频、字幕成片与整集素材压缩包；分镜、提示词与时间线可继续编辑，便于交付后修改。权利归属与使用范围依适用法律、素材授权及上游模型规则确定，发布或商用前应人工复核。</p></details>
+  <details><summary>可以用自己的图片和视频吗？</summary><p>可以。镜头支持上传本地图片/视频直接作为画面（外部 AI 图、实拍素材均可接入），角色参考图与背景音乐也支持上传。</p></details>
+  <details><summary>支持私有化部署吗？</summary><p>支持。团队/企业可选择 Docker 私有化部署（数据完全本地），联系合富宝平台咨询。</p></details>
+  <details><summary>想为自己的产品接入多模态生成能力？</summary><p>合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站<a href="https://hefu.hk/app-integration" data-main-link="/app-integration">应用接入</a>了解客户端接入流程，在<a href="https://hefu.hk/docs" data-main-link="/docs">接口文档</a>查看文本、图片、视频、语音接口细节。</p></details>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>合富剧创官网</b> · 合富宝 AI 平台官方创作客户端</p>
+    <p><a href="https://hefu.hk" data-main-link="/">合富宝主站</a>·<a href="https://hefu.hk/models" data-main-link="/models">模型广场</a>·<a href="https://hefu.hk/pricing" data-main-link="/pricing">模型定价</a>·<a href="https://hefu.hk/docs" data-main-link="/docs">接口文档</a>·<a href="https://hefu.hk/app-integration" data-main-link="/app-integration">应用接入</a>·<a href="/?app=1#/legal">创作服务规则</a>·<a href="https://hefu.hk/legal/privacy_policy" data-main-link="/legal/privacy_policy">隐私政策</a>·<a href="/?app=1">进入工作台</a></p>
+    <p>© 2026 合富剧创 · 由合富宝 AI 平台驱动</p>
+  </div>
+</footer>
+<script type="module" src="/js/home.js"></script>
+<script>
+  (() => {
+    const mainOrigin = (window.DRAMA_SITE_CONFIG || {}).main_site_url || "https://hefu.hk";
+    document.querySelectorAll("[data-main-link]").forEach((link) => {
+      link.href = mainOrigin + link.dataset.mainLink;
+    });
+    document.querySelectorAll("[data-main-host]").forEach((label) => {
+      label.textContent = new URL(mainOrigin).hostname;
+    });
+  })();
+</script>
+</body>
+</html>

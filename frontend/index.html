@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合富剧创 · AI 短剧一站式制作</title>
+  <meta name="description" content="合富剧创工作台：AI 剧本、智能分镜、批量生图/生视频、角色配音与一键合成导出。使用合富宝账号授权登录。">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta name="theme-color" content="#f6a723">
+  <!-- GA4_SCRIPT -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="topbar" class="hidden">
+    <div class="brand" onclick="location.hash='#/projects'">
+      <span class="logo">合</span> <span id="brand-name">合富剧创</span>
+    </div>
+    <nav id="nav"></nav>
+    <div class="top-right">
+      <button class="btn ghost sm hidden" id="btn-tasks" title=""><span aria-hidden="true">🔔</span><span id="task-count" class="task-count hidden"></span></button>
+      <a class="btn ghost sm" id="main-site-link" href="https://hefu.hk" target="_blank" rel="noopener noreferrer"></a>
+      <a class="btn ghost sm" id="guide-link" href="#/guide"></a>
+      <button class="btn ghost sm" id="theme-toggle" title=""><span aria-hidden="true">🌓</span></button>
+      <button class="btn ghost sm hidden" id="btn-install" title=""><span aria-hidden="true">⤓</span></button>
+      <select id="lang-sel" title="Language / 语言" style="width:auto;padding:4px 6px">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+      <span id="who"></span>
+      <button class="btn ghost sm" id="btn-logout"></button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div id="ann-bar"></div>
+  <div id="toasts"></div>
+  <div id="modal-root"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

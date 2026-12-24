@@ -1,0 +1,12 @@
+# 直接依赖锁定（2026-11-03 起从 >= 改为 ==，Docker 构建可复现；
+# 升级依赖时先在本机验证 pytest tests/ -q 全绿再改这里）
+fastapi==0.162.0
+uvicorn==0.54.0
+websockets==17.4
+SQLAlchemy==2.1.6
+httpx==0.28.1
+pillow==13.0.0
+imageio-ffmpeg==0.6.0
+python-multipart==0.0.33
+edge-tts==7.2.8
+cryptography==50.0.0

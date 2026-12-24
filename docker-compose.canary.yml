@@ -1,0 +1,39 @@
+services:
+  dramastudio:
+    build:
+      context: .
+      args:
+        APT_MIRROR: ${APT_MIRROR:-deb.debian.org}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    image: dramastudio:latest
+    container_name: dramastudio-canary
+    restart: "no"
+    ports:
+      - "127.0.0.1:${DRAMASTUDIO_CANARY_PORT:-8301}:8300"
+    environment:
+      TZ: Asia/Shanghai
+      CLAMD_HOST: ${CLAMD_HOST:-host.docker.internal}
+      CLAMD_PORT: ${CLAMD_PORT:-3310}
+      UPLOAD_AV_REQUIRED: ${UPLOAD_AV_REQUIRED:-true}
+      DRAMASTUDIO_ADMIN: ${DRAMASTUDIO_ADMIN:-}
+      DRAMASTUDIO_ADMIN_PASSWORD: ${DRAMASTUDIO_ADMIN_PASSWORD:-}
+      GA4_MEASUREMENT_ID: ${GA4_MEASUREMENT_ID:-}
+      GOOGLE_ADS_TAG_ID: ${GOOGLE_ADS_TAG_ID:-}
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8300/', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

@@ -1,0 +1,51 @@
+# DramaStudio 私有化部署（单机）
+# 用法：
+#   docker compose up -d --build
+#   浏览器打开 http://<host>:8300（DRAMASTUDIO_ADMIN 指定管理员用户名）
+# 数据持久化：./data 挂载到容器 /app/data（SQLite、config.json、secret.key、全部素材与成片）
+# 备份：停服后直接打包 ./data 目录即可；升级：git pull 后重新 --build。
+
+services:
+  dramastudio:
+    build:
+      context: .
+      args:
+        APT_MIRROR: ${APT_MIRROR:-deb.debian.org}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    image: dramastudio:latest
+    container_name: dramastudio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DRAMASTUDIO_PORT:-8300}:8300"
+    environment:
+      TZ: Asia/Shanghai
+      CLAMD_HOST: ${CLAMD_HOST:-host.docker.internal}
+      CLAMD_PORT: ${CLAMD_PORT:-3310}
+      UPLOAD_AV_REQUIRED: ${UPLOAD_AV_REQUIRED:-true}
+      # 平台超管（逗号分隔用户名，公开部署必须显式指定，勿使用演示账号）
+      DRAMASTUDIO_ADMIN: ${DRAMASTUDIO_ADMIN:-}
+      # 运维登录口令（#/ops-login 入口用；不设置则播种的 root 无本地口令、只能 OAuth——
+      #  OAuth 灾难时无法登录后台，私有化/内网部署务必设置）
+      DRAMASTUDIO_ADMIN_PASSWORD: ${DRAMASTUDIO_ADMIN_PASSWORD:-}
+      GA4_MEASUREMENT_ID: ${GA4_MEASUREMENT_ID:-}
+      GOOGLE_ADS_TAG_ID: ${GOOGLE_ADS_TAG_ID:-}
+      # 首用户自动超管的便利开关（内网/私有化可开=1；公开部署保持关闭）
+      # DRAMASTUDIO_ADMIN_AUTO: "1"
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8300/', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

@@ -1,0 +1,37 @@
+name: dramastudio-private
+
+services:
+  dramastudio:
+    build:
+      context: .
+      args:
+        APT_MIRROR: ${APT_MIRROR:-deb.debian.org}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    image: dramastudio:private-connected
+    container_name: dramastudio-private
+    restart: unless-stopped
+    ports:
+      - "${DRAMASTUDIO_PORT:-8300}:8300"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      DRAMASTUDIO_DEPLOYMENT_PROFILE: private_connected
+      DRAMASTUDIO_ADMIN: ${DRAMASTUDIO_ADMIN:?请在 .env 设置运维管理员}
+      DRAMASTUDIO_ADMIN_PASSWORD: ${DRAMASTUDIO_ADMIN_PASSWORD:?请在 .env 设置运维管理员口令}
+      DRAMASTUDIO_TEST_AUTH: "0"
+      GA4_MEASUREMENT_ID: ""
+      GOOGLE_ADS_TAG_ID: ""
+    volumes:
+      - ${DRAMASTUDIO_DATA:-./data}:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import json,urllib.request;d=json.load(urllib.request.urlopen('http://127.0.0.1:8300/api/settings/runtime',timeout=5));assert d['deployment_profile']=='private_connected'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s

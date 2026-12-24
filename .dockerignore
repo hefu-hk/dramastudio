@@ -1,0 +1,11 @@
+data/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+docs/
+tests/
+*.md
+.dockerignore
+Dockerfile
+docker-compose.yml
