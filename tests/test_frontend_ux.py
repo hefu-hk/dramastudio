@@ -945,7 +945,11 @@ def test_enterprise_page_has_aligned_languages_and_explicit_delivery_boundaries(
     assert set(data["text"]) == {"en", "ja", "ko"}
     assert set(data["text"]["en"]) == set(data["text"]["ja"]) == set(data["text"]["ko"])
     assert set(data["meta"]) == {"zh", "en", "ja", "ko"}
-    assert 'href="/?support=1"' in page or 'data-main-link="/?support=1"' in page
+    assert 'data-main-link="/?support=1&utm_source=drama' in page
+    assert "utm_campaign=drama-enterprise-pilot" in page
+    for phrase in ("两周企业 POC 路径", "第 11–14 天：复盘验收与转付费决策", "从试用到付费的路径", "第三步：企业合同或联网私有化"):
+        assert phrase in page
+        assert phrase in data["text"]["en"]
     assert "无需在页面提交剧本、角色 IP 或客户素材" in page
     assert "当前不作为已交付能力" in page
     assert "离线安装包不等于离线生成" in page
