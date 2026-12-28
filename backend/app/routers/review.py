@@ -33,6 +33,7 @@ class ReviewBatchIn(BaseModel):
 
 class ReviewLinkIn(BaseModel):
     days: int = Field(7, ge=1, le=30)
+    public_demo: bool = False
 
 
 class PublicReviewIn(BaseModel):
@@ -101,16 +102,20 @@ def create_review_link(eid: int, body: ReviewLinkIn,
     org = db.get(Organization, project.org_id) if project.org_id else None
     if org and not org.allow_external_review:
         raise HTTPException(403, "组织策略已禁用外部审阅链接，请联系团队管理员")
+    if body.public_demo and user.role != "admin":
+        raise HTTPException(403, "只有平台管理员可以创建公开演示审阅链接")
     token = secrets.token_urlsafe(32)
     link = ReviewLink(token_hash=hashlib.sha256(token.encode()).hexdigest(),
                       episode_id=eid, created_by=user.id,
-                      expires_at=_now() + timedelta(days=body.days))
+                      expires_at=_now() + timedelta(days=body.days),
+                      is_public_demo=body.public_demo)
     db.add(link)
     db.commit()
     db.refresh(link)
-    audit(db, user, "review_link.create", f"剧集 {eid}", f"有效期 {body.days} 天",
+    audit(db, user, "review_link.create", f"剧集 {eid}",
+          f"有效期 {body.days} 天" + ("（公开演示）" if body.public_demo else ""),
           org_id=project.org_id)
-    return {"id": link.id, "path": f"/#/review/{token}",
+    return {"id": link.id, "path": f"/#/review/{token}", "public_demo": link.is_public_demo,
             "expires_at": link.expires_at.isoformat() + "Z"}
 
 
@@ -175,10 +180,7 @@ def _comments_by_shot(db: Session, shot_ids: list[int]) -> dict[int, list[dict]]
     return out
 
 
-@router.get("/review/{token}")
-def public_review(token: str, response: Response, db: Session = Depends(get_db)):
-    response.headers["Cache-Control"] = "no-store"
-    link = _valid_link(db, token)
+def _public_review_payload(db: Session, link: ReviewLink, demo: bool) -> dict:
     episode = db.get(Episode, link.episode_id)
     project = db.get(Project, episode.project_id)
     shots = (db.query(Shot).filter_by(episode_id=episode.id, enabled=True)
@@ -191,7 +193,50 @@ def public_review(token: str, response: Response, db: Session = Depends(get_db))
              {"comments": comments.get(s["id"], [])} for s in serialized]
     return {"episode": {"id": episode.id, "title": episode.title, "index": episode.index},
             "project_title": project.title if project else "",
-            "expires_at": link.expires_at.isoformat() + "Z", "items": items}
+            "expires_at": link.expires_at.isoformat() + "Z", "demo": bool(demo),
+            "source": "review_link", "items": items}
+
+
+@router.get("/review/{token}")
+def public_review(token: str, response: Response, db: Session = Depends(get_db)):
+    response.headers["Cache-Control"] = "no-store"
+    link = _valid_link(db, token)
+    return _public_review_payload(db, link, link.is_public_demo)
+
+
+@router.get("/public/demo-review")
+def public_demo_review(response: Response, request: Request, lang: str = "zh",
+                       db: Session = Depends(get_db)):
+    """官方公开审片演示入口：优先用最新有效官方演示 ReviewLink；未设置时回落内置只读示例分镜（永不依赖管理员登录）。"""
+    response.headers["Cache-Control"] = "no-store"
+    link = (db.query(ReviewLink)
+            .filter(ReviewLink.is_public_demo.is_(True), ReviewLink.revoked.is_(False),
+                    ReviewLink.expires_at > _now())
+            .order_by(ReviewLink.id.desc()).first())
+    if link:
+        creator = db.get(User, link.created_by)
+        if creator and creator.status == "active":
+            try:
+                own_episode(db, creator, link.episode_id)
+                return _public_review_payload(db, link, demo=True)
+            except HTTPException:
+                pass
+    from ..services.sample_storyboard import SAMPLE_SHOTS
+    key = lang if lang in SAMPLE_SHOTS else ("en" if lang.startswith("en") else "zh")
+    rows = [{"seq": i, "description": r["description"], "speaker": r["speaker"],
+             "dialogue": r["dialogue"], "duration_sec": r["duration_sec"],
+             "review_status": "pending", "review_stale": False,
+             "image_url": None, "video_url": None, "audio_url": None, "comments": []}
+            for i, r in enumerate(SAMPLE_SHOTS[key], start=1)]
+    titles = {
+        "zh": ("官方演示 · 客户审片流程示例", "第 1 集（内置示例分镜）"),
+        "en": ("Official demo · Client review workflow", "Episode 1 (built-in sample storyboard)"),
+        "ja": ("公式デモ · 顧客レビュー手順の例", "第1話（組み込みサンプル分鏡）"),
+        "ko": ("공식 데모 · 고객 리뷰 흐름 예시", "1화 (기본 제공 샘플 스토리보드)"),
+    }
+    pt, et = titles.get(key, titles["zh"])
+    return {"episode": {"id": 0, "title": et, "index": 1}, "project_title": pt,
+            "expires_at": None, "demo": True, "source": "builtin_sample", "items": rows}
 
 
 _write_attempts: dict[str, list[float]] = {}
@@ -212,6 +257,8 @@ def public_review_shot(token: str, sid: int, body: PublicReviewIn, request: Requ
                        response: Response, db: Session = Depends(get_db)):
     response.headers["Cache-Control"] = "no-store"
     link = _valid_link(db, token)
+    if link.is_public_demo:
+        raise HTTPException(403, "官方演示审片链接为只读模式，请在团队项目中体验完整审阅")
     _check_public_write(link, request)
     shot = _public_shot(db, link, sid)
     if body.status not in ("approved", "changes"):

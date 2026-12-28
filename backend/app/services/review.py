@@ -24,8 +24,8 @@ def invalidate_shot_review(shot: Shot) -> None:
 def set_shot_review(shot: Shot, status: str) -> None:
     if status not in REVIEW_STATUSES:
         raise ValueError("审阅状态无效")
-    if status == "approved" and not current_visual_id(shot):
-        raise ValueError("镜头尚无画面，不能审阅通过")
+    # 允许纯分镜文本（零媒体）审阅通过：approved_asset_id 记为 None。
+    # 之后一旦生成画面，current_visual_id 变为非空，review_stale 自动为 True，须再审画面才可制作。
     shot.review_status = status
     shot.approved_asset_id = current_visual_id(shot) if status == "approved" else None
     shot.review_updated_at = datetime.now(timezone.utc).replace(tzinfo=None)

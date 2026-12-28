@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from ..models import (Asset, Character, Comment, Episode, Project, Shot, ShotReference,
                       ShotSubject, User)
-from .deps import (create_job, get_current_user, get_db, own_asset, own_episode,
+from .deps import (audit, create_job, get_current_user, get_db, own_asset, own_episode,
                    own_project, own_shot, resolve_org)
 router = APIRouter(prefix="/api", tags=["storyboard"])
 
@@ -233,6 +233,35 @@ def generate_storyboard(eid: int, user: User = Depends(get_current_user),
                       .filter(Project.owner_id == user.id).first())
     job = create_job(db, "gen_storyboard", {"episode_id": eid}, org_id=org, user_id=user.id)
     return {"job_id": job.id, "is_first_reviewable": not has_reviewable}
+
+
+@router.post("/episodes/{eid}/sample-shots")
+def add_sample_shots(eid: int, user: User = Depends(get_current_user),
+                     db: Session = Depends(get_db)):
+    """载入平台内置原创示例分镜：纯本地写库，不创建 Job、不调用任何模型网关，零生成/扣费。
+
+    仅允许空剧集导入，避免覆盖已有分镜。
+    """
+    from ..services.sample_storyboard import SAMPLE_SHOTS
+    e = own_episode(db, user, eid)
+    if db.query(Shot.id).filter(Shot.episode_id == eid).first():
+        raise HTTPException(409, "当前剧集已有镜头，请先清空镜头或新建剧集后再载入示例分镜")
+    has_reviewable = (db.query(Shot.id).join(Episode, Shot.episode_id == Episode.id)
+                      .join(Project, Episode.project_id == Project.id)
+                      .filter(Project.owner_id == user.id).first())
+    lang_key = (getattr(e, "language", None) or "zh").strip().lower()
+    if lang_key not in SAMPLE_SHOTS:
+        lang_key = "en" if lang_key.startswith("en") else "zh"
+    items = [Shot(episode_id=eid, seq=i, review_status="unsubmitted", **row)
+             for i, row in enumerate(SAMPLE_SHOTS[lang_key], start=1)]
+    for s in items:
+        db.add(s)
+    db.commit()
+    for s in items:
+        db.refresh(s)
+    audit(db, user, "episode.sample_shots", f"剧集 {eid}", f"{len(items)} 镜（内置示例，零模型调用）")
+    return {"items": _shots_out(db, items), "count": len(items),
+            "is_first_reviewable": not has_reviewable}
 
 
 @router.post("/episodes/{eid}/shots")

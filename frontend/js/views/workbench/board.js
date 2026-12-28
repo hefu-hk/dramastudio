@@ -23,7 +23,7 @@ export async function tabBoard(body, pid, eid) {
   const preview = exports.find((item) => item.meta?.preview);
   const reviewState = (shot) => shot.review_stale ? "changes" : shot.review_status || "unsubmitted";
   const approvedCount = enabled.filter((shot) => reviewState(shot) === "approved").length;
-  const reviewable = enabled.filter((shot) => shot.current_visual_asset_id);
+  const reviewable = enabled;
   const productionReady = pendingProduction.length > 0 && pendingProduction.every(
     (shot) => reviewState(shot) === "approved");
   let view = localStorage.getItem("ds_board_view") || "visual";
@@ -44,6 +44,8 @@ export async function tabBoard(body, pid, eid) {
       ${shots.length ? `<div class="row board-review-summary"><span>${t("bd.reviewSummary", { a: approvedCount, n: enabled.length })}</span>
         <button class="btn sm" id="b-approve-all" ${reviewable.length ? "" : "disabled"}>${t("bd.approveAll")}</button></div>
       <p class="muted board-review-tip">${t("bd.reviewTip")}</p>
+      ${shots.length && !enabled.some((s) => s.image_url || s.video_url)
+        ? `<p class="muted board-review-tip">${t("bd.textReviewTip")}</p>` : ""}
       <div class="board-view-switch" role="group" aria-label="${t("bd.viewMode")}">
         <button class="btn sm" id="b-visual">${t("bd.visual")}</button>
         <button class="btn sm" id="b-table">${t("bd.table")}</button>
@@ -212,7 +214,21 @@ export async function tabBoard(body, pid, eid) {
 
   const renderContent = () => {
     content.innerHTML = shots.length ? view === "visual" ? visualView() : tableView()
-      : `<div class="empty-tip">${t("bd.none")}</div>`;
+      : `<div class="empty-tip"><p>${t("bd.none")}</p><p class="muted">${t("bd.sampleTip")}</p>
+          <button class="btn primary" id="b-sample-shots">${t("bd.loadSample")}</button></div>`;
+    const sampleBtn = content.querySelector("#b-sample-shots");
+    if (sampleBtn) sampleBtn.onclick = async () => {
+      sampleBtn.disabled = true;
+      try {
+        const data = await api.post(`/api/episodes/${eid}/sample-shots`);
+        trackFirstReviewable(data.is_first_reviewable);
+        toast(t("bd.sampleLoaded", { n: data.count }));
+        tabBoard(body, pid, eid);
+      } catch (error) {
+        toast(error.message, "err", 6000);
+        sampleBtn.disabled = false;
+      }
+    };
     body.querySelector("#b-visual")?.classList.toggle("primary", view === "visual");
     body.querySelector("#b-table")?.classList.toggle("primary", view === "table");
     bindEditors();

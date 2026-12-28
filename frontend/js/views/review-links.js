@@ -22,7 +22,7 @@ export async function openReviewLinksModal(eid) {
     const url = location.origin + path;
     const result = m.querySelector("#rv-result");
     result.innerHTML = `<label class="field rv-new-link"><span>${t("rv.newLink")}</span>
-      <div class="row"><input readonly value="${esc(url)}"><button class="btn sm" id="rv-copy">${t("ak.copy")}</button></div></label>`;
+      <div class="row"><input readonly value="${esc(url)}"><button class="btn sm" id="rv-copy">${t("ak.copy")}</button><a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">${t("rv.openLink")}</a></div></label>`;
     result.querySelector("input").addEventListener("click", (event) => event.target.select());
     result.querySelector("#rv-copy").onclick = () => navigator.clipboard.writeText(url)
       .then(() => toast(t("ak.copied"))).catch(() => toast(t("tx.copyFail"), "err"));

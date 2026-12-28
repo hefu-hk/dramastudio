@@ -7,8 +7,7 @@
     // 兜底转发：历史上指向应用外壳的 # 深链（如团队邀请 /#/login?invite=CODE）经根路径 301 带 hash 落地本页后，跳回应用外壳。
     if (location.hash.indexOf("#/") === 0) location.replace("/?app=1" + location.hash);
   </script>
-  <script type="application/json" id="home-text-data">
-{
+  <script type="application/json" id="home-text-data">{
   "text": {
     "en": {
       "企业服务": "Enterprise",
@@ -134,7 +133,8 @@
       "查看文本、图片、视频、语音接口细节。": "for text, image, video and speech endpoints.",
       "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站应用接入了解客户端接入流程，在接口文档查看文本、图片、视频、语音接口细节。": "DramaStudio itself is built on HeFu app integration: one HeFu account authorization, metered billing from a shared wallet, and unified auth and billing across text, image, video and speech. Images and video are submitted as jobs and fetched by bounded polling, with no callback required. See App Integration on the main site for the client onboarding flow and the API Docs for text, image, video and speech endpoints.",
       "模型广场": "Models",
-      "应用接入": "App Integration"
+      "应用接入": "App Integration",
+      "体验客户免登录审片演示（示例分镜）": "Try the no-login client review demo (sample storyboards)"
     },
     "ja": {
       "企业服务": "法人向け",
@@ -260,7 +260,8 @@
       "查看文本、图片、视频、语音接口细节。": "でテキスト・画像・動画・音声の API 詳細を確認できます。",
       "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站应用接入了解客户端接入流程，在接口文档查看文本、图片、视频、语音接口细节。": "DramaStudio 自体が HeFu のアプリ連携で構築された例です。HeFu アカウント認証、共有ウォレットの従量課金、テキスト・画像・動画・音声の統一認証と請求を利用できます。画像と動画はジョブとして送信され、上限付きのポーリングで取得するためコールバックは不要です。メインサイトのアプリ連携でクライアント導入手順を、API ドキュメントでテキスト・画像・動画・音声の API 詳細を確認できます。",
       "模型广场": "モデル一覧",
-      "应用接入": "アプリ連携"
+      "应用接入": "アプリ連携",
+      "体验客户免登录审片演示（示例分镜）": "ログイン不要の顧客レビュー体験デモを見る（サンプル分鏡）"
     },
     "ko": {
       "企业服务": "기업용",
@@ -386,7 +387,8 @@
       "查看文本、图片、视频、语音接口细节。": "에서 텍스트, 이미지, 영상, 음성 API 세부 사항을 확인할 수 있습니다.",
       "合富剧创本身就是基于合富宝应用接入构建的示例：合富宝账号授权登录、共享钱包按实际用量计费，文本、图片、视频与语音共用统一鉴权和账单；图片与视频以任务编号提交后，由应用主动轮询获取结果，无需配置回调。开发团队可在主站应用接入了解客户端接入流程，在接口文档查看文本、图片、视频、语音接口细节。": "DramaStudio 자체가 HeFu 앱 연동으로 구축된 사례입니다. HeFu 계정 인증, 공유 지갑의 사용량 과금, 텍스트·이미지·영상·음성의 통합 인증과 결제를 그대로 활용할 수 있습니다. 이미지와 영상은 작업으로 제출되어 제한된 폴링으로 결과를 받으므로 콜백이 필요 없습니다. 메인 사이트의 앱 연동에서 클라이언트 연동 절차를 확인하고 API 문서에서 텍스트, 이미지, 영상, 음성 API 세부 사항을 확인할 수 있습니다.",
       "模型广场": "모델 목록",
-      "应用接入": "앱 연동"
+      "应用接入": "앱 연동",
+      "体验客户免登录审片演示（示例分镜）": "로그인 없이 체험하는 고객 리뷰 데모 보기 (샘플 스토리보드)"
     }
   },
   "meta": {
@@ -427,8 +429,7 @@
       "locale": "ko_KR"
     }
   }
-}
-  </script>
+}</script>
   <title>合富剧创 — 短剧创作、团队审阅与多语言本地化</title>
   <meta name="description" content="面向短剧工作室、出海内容团队与代理机构：从中英日韩剧本/文案与素材，到可编辑分镜、组织成员逐镜评论、角色参考与固定音色、画面/视频/配音及三比例字幕与素材导出。先确认分镜再生成所需镜头，交付可编辑首版；合富宝账号授权与共享钱包计费。">
   <meta name="keywords" content="短剧创作,短剧工作室,出海内容团队,短剧代理机构,AI剧本,可编辑分镜,团队审阅,多语言本地化,短剧出海,角色参考,AI配音,素材导出,文生图,图生视频,AI视频生成,多模态创作,DramaStudio">
@@ -602,6 +603,7 @@
       </div>
       <div class="row" style="flex-wrap:wrap;gap:8px">
         <a class="btn g" href="/?app=1#/guide" data-cta="demo-guide">查看六步使用指南 →</a>
+        <a class="btn g" href="/?app=1#/review/demo" data-cta="demo-review-link">体验客户免登录审片演示（示例分镜）</a>
         <a class="btn p" href="/api/auth/hefu/authorize" data-oauth-intent="script" data-cta="demo-start">从已有剧本开始</a>
       </div>
     </div>

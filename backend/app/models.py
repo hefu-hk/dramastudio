@@ -315,6 +315,7 @@ class ReviewLink(_Mixin, Base):
     created_by: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime, index=True)
     revoked: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_public_demo: Mapped[bool] = mapped_column(Boolean, default=False)  # 官方只读演示链接（仅平台管理员可设）
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
 
 
