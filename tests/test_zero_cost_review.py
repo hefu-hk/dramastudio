@@ -35,12 +35,24 @@ def test_text_storyboard_approve_external_review_and_visual_recheck_gate(monkeyp
     headers = register("r2-owner")
     _, eid = make_empty_episode(headers, "零成本审片闭环")
 
-    # 禁止一切外网/模型 HTTP 请求下完成“载入示例分镜→签发链接→外部审阅”
-    def forbid_http(*args, **kwargs):
-        raise AssertionError("zero-cost review path must not make network/model calls")
+    # 只放行本机/TestClient 回环请求，禁止一切外部模型/网络 HTTP 调用（兼容新版 Starlette TestClient 走 httpx.Client.request）
+    real_client_request = httpx.Client.request
+    real_module_request = httpx.request
 
-    monkeypatch.setattr(httpx, "request", forbid_http)
-    monkeypatch.setattr(httpx.Client, "request", forbid_http)
+    def guard_client_request(self, method, url, *args, **kwargs):
+        u = str(url)
+        if u.startswith("/") or "://testserver" in u or "://localhost" in u or "://127.0.0.1" in u:
+            return real_client_request(self, method, url, *args, **kwargs)
+        raise AssertionError(f"external HTTP/model call forbidden in zero-cost review: {u}")
+
+    def guard_module_request(method, url, *args, **kwargs):
+        u = str(url)
+        if "://localhost" in u or "://127.0.0.1" in u:
+            return real_module_request(method, url, *args, **kwargs)
+        raise AssertionError(f"external HTTP/model call forbidden in zero-cost review: {u}")
+
+    monkeypatch.setattr(httpx.Client, "request", guard_client_request)
+    monkeypatch.setattr(httpx, "request", guard_module_request)
 
     with SessionLocal() as db:
         jobs_before = db.query(Job).count()
